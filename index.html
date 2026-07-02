@@ -1,0 +1,2152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>IS 340 — Chapter 2: Global E-business and Collaboration</title>
+<style>
+/* ============================================================
+   DENIM ATLAS  —  IS 340 / Ch.2 deck
+   Theme anchor: DENIM #151E3D  •  brass "topstitch" accents
+   Fully offline · system fonts only · fixed 1280x720 stage
+   ============================================================ */
+:root{
+  --denim:#151E3D; --denim-1:#1B2647; --denim-2:#212F55; --denim-3:#2A3A64;
+  --chalk:#EEF2FA; --haze:#97A6C9; --haze-dim:#6E7DA3;
+  --thread:#E0A53D; --thread-2:#F2C36B; --thread-soft:rgba(224,165,61,.18);
+  --sky:#5C9CE0; --mint:#4FBF93; --rust:#E07856; --violet:#9B86E0;
+  --line:rgba(173,194,235,.14); --line-strong:rgba(173,194,235,.28);
+  --stitch:rgba(224,165,61,.42);
+  --sans:"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"Cascadia Code","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:#0c1124; color:var(--chalk); font-family:var(--sans);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; overflow:hidden;
+}
+#stage{position:fixed;inset:0;display:grid;place-items:center;
+  background:radial-gradient(1200px 700px at 50% -10%, #18213f 0%, #0c1124 70%);}
+#deck{
+  position:relative;width:1280px;height:720px;transform-origin:center center;overflow:hidden;
+  border-radius:6px; color:var(--chalk);
+  background-color:var(--denim);
+  background-image:
+    linear-gradient(rgba(173,194,235,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(173,194,235,.045) 1px, transparent 1px);
+  background-size:48px 48px;
+  box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(173,194,235,.06);
+}
+#deck::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(900px 520px at 78% -8%, rgba(42,58,100,.55), transparent 62%),
+             radial-gradient(700px 500px at 0% 110%, rgba(33,47,85,.5), transparent 60%);}
+
+/* ---------- slide system ---------- */
+.slide{position:absolute;inset:0;padding:54px 70px 64px;opacity:0;visibility:hidden;
+  display:flex;flex-direction:column;}
+.slide.active{opacity:1;visibility:visible;animation:slideIn .42s cubic-bezier(.22,.61,.36,1);}
+@keyframes slideIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- header ---------- */
+.eyebrow{display:inline-flex;align-items:center;gap:11px;font-size:12px;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--thread);}
+.eyebrow::before{content:"";width:30px;border-top:2px dashed var(--thread);}
+.eyebrow .sec{color:var(--haze);}
+.s-title{font-size:38px;line-height:1.05;font-weight:800;letter-spacing:-.018em;margin:13px 0 0;max-width:1040px;}
+.s-title.sm{font-size:31px;}
+.s-sub{margin-top:9px;color:var(--haze);font-size:16.5px;max-width:920px;line-height:1.5;}
+.stitch{height:0;border-top:1.6px dashed var(--stitch);margin:18px 0;}
+.s-body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;}
+.s-body.top{justify-content:flex-start;}
+
+/* ---------- footer / progress ---------- */
+.s-foot{position:absolute;left:70px;right:70px;bottom:24px;display:flex;align-items:center;
+  justify-content:space-between;font-size:11.5px;color:var(--haze-dim);letter-spacing:.04em;}
+.s-foot .brand{display:flex;align-items:center;gap:9px;}
+.s-foot .brand b{color:var(--haze);font-weight:700;letter-spacing:.06em;}
+.seam{position:absolute;left:0;bottom:0;width:100%;height:3px;background:rgba(173,194,235,.1);}
+.seam-fill{height:100%;background:linear-gradient(90deg,var(--thread),var(--thread-2));
+  width:0;transition:width .45s cubic-bezier(.22,.61,.36,1);}
+.counter{font-family:var(--mono);color:var(--haze);}
+.counter b{color:var(--thread);}
+
+/* ---------- nav ---------- */
+.nav{position:absolute;right:24px;bottom:40px;display:flex;gap:8px;z-index:40;}
+.nav button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line-strong);
+  background:rgba(33,47,85,.7);color:var(--chalk);font-size:17px;cursor:pointer;
+  display:grid;place-items:center;transition:background .15s,transform .1s;}
+.nav button:hover{background:var(--denim-3);}
+.nav button:active{transform:translateY(1px);}
+.nav button:disabled{opacity:.32;cursor:not-allowed;}
+.nav button:focus-visible{outline:3px solid var(--thread-soft);outline-offset:2px;}
+
+/* ---------- shared utilities ---------- */
+.grid{display:grid;gap:16px;}
+.g2{grid-template-columns:1fr 1fr;}
+.g3{grid-template-columns:repeat(3,1fr);}
+.g4{grid-template-columns:repeat(4,1fr);}
+.col{display:flex;flex-direction:column;gap:14px;}
+.row{display:flex;gap:14px;}
+.wrap{flex-wrap:wrap;}
+.cen{align-items:center;}
+.gap8{gap:8px;}.gap10{gap:10px;}.gap20{gap:20px;}
+.hl{color:var(--thread);} .hl-sky{color:var(--sky);} .hl-mint{color:var(--mint);}
+.hl-rust{color:var(--rust);} .hl-vio{color:var(--violet);}
+.muted{color:var(--haze);} .dim{color:var(--haze-dim);}
+.mono{font-family:var(--mono);}
+.lead{font-size:18px;line-height:1.55;color:#d6deef;}
+.small{font-size:13.5px;}
+
+.card{background:var(--denim-1);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+  position:relative;}
+.card.pad-sm{padding:14px 16px;}
+.card h3{font-size:16px;font-weight:700;letter-spacing:.01em;margin-bottom:7px;display:flex;
+  align-items:center;gap:9px;}
+.card p{font-size:14px;line-height:1.5;color:var(--haze);}
+.card .ico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;
+  font-size:15px;font-weight:800;background:var(--thread-soft);color:var(--thread);}
+.card.accent{border-color:rgba(224,165,61,.4);background:linear-gradient(180deg,rgba(224,165,61,.08),var(--denim-1));}
+
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;
+  padding:6px 12px;border-radius:999px;background:var(--denim-2);border:1px solid var(--line-strong);
+  color:var(--chalk);}
+.chip .d{width:7px;height:7px;border-radius:50%;background:var(--thread);}
+.tag{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;padding:5px 11px;border-radius:6px;
+  background:var(--thread-soft);color:var(--thread);}
+
+.numlist{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.numlist li{display:flex;gap:14px;align-items:flex-start;}
+.numlist .n{flex:none;width:30px;height:30px;border-radius:8px;background:var(--denim-2);
+  border:1px solid var(--line-strong);color:var(--thread);font-family:var(--mono);font-weight:700;
+  font-size:14px;display:grid;place-items:center;}
+.numlist .tx{font-size:14.5px;line-height:1.45;}
+.numlist .tx b{color:var(--chalk);}
+.numlist .tx span{color:var(--haze);}
+
+.bul{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.bul li{position:relative;padding-left:20px;font-size:14.5px;line-height:1.45;color:#cdd6ea;}
+.bul li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:2px;
+  background:var(--thread);transform:rotate(45deg);}
+
+/* corner ticks (denim seam) — anchors to the .slide, which is already position:absolute */
+.ticks::before,.ticks::after{content:"";position:absolute;width:26px;height:26px;
+  border:2px solid var(--thread);opacity:.85;}
+.ticks::before{top:0;left:0;border-right:0;border-bottom:0;}
+.ticks::after{bottom:0;right:0;border-left:0;border-top:0;}
+
+/* ---------- buttons / inputs ---------- */
+.btn{font-family:var(--sans);font-weight:700;font-size:14px;letter-spacing:.01em;padding:11px 18px;
+  border-radius:10px;border:1px solid transparent;background:var(--thread);color:#15203f;cursor:pointer;
+  transition:transform .12s,filter .12s,background .15s;}
+.btn:hover{filter:brightness(1.07);}
+.btn:active{transform:translateY(1px);}
+.btn.ghost{background:transparent;border-color:var(--line-strong);color:var(--chalk);}
+.btn.ghost:hover{background:var(--denim-2);}
+.btn.sky{background:var(--sky);color:#0b1730;}
+.btn.sm{padding:8px 13px;font-size:12.5px;}
+.btn:focus-visible{outline:3px solid var(--thread-soft);outline-offset:2px;}
+.btn:disabled{opacity:.4;cursor:not-allowed;}
+.fld{font-family:var(--sans);font-size:15px;color:var(--chalk);background:var(--denim-2);
+  border:1px solid var(--line-strong);border-radius:9px;padding:9px 11px;width:100%;}
+.fld:focus{outline:none;border-color:var(--thread);box-shadow:0 0 0 3px var(--thread-soft);}
+.lab{display:block;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--haze);
+  margin:0 0 5px;}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:999px;
+  background:var(--denim-3);outline:none;cursor:pointer;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+  background:var(--thread);border:2px solid var(--denim);box-shadow:0 0 0 3px var(--thread-soft);cursor:pointer;}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--thread);
+  border:2px solid var(--denim);cursor:pointer;}
+input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--thread-soft);}
+
+/* ---------- console (live tool frame) ---------- */
+.console{position:relative;border:1px solid var(--line-strong);border-radius:16px;
+  background:linear-gradient(180deg,rgba(33,47,85,.5),rgba(21,30,61,.42));padding:20px 22px 18px;}
+.console-tag{position:absolute;top:-12px;left:24px;display:inline-flex;align-items:center;gap:8px;
+  font-size:10.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#15203f;
+  background:var(--thread);padding:5px 13px;border-radius:999px;}
+.console-tag .dot{width:7px;height:7px;border-radius:50%;background:#15203f;animation:pulse 1.6s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.console-hint{font-size:11.5px;color:var(--haze-dim);position:absolute;top:-9px;right:22px;
+  background:var(--denim);padding:2px 8px;border-radius:6px;letter-spacing:.03em;}
+
+@media (prefers-reduced-motion: reduce){
+  .slide.active{animation:none;}
+  .console-tag .dot{animation:none;}
+  *{transition:none!important;}
+}
+
+/* =================== TOOL-SPECIFIC CSS =================== */
+.seg{display:inline-flex;background:var(--denim-2);border:1px solid var(--line-strong);border-radius:9px;padding:3px;gap:3px;flex-wrap:wrap;}
+.seg button{font-family:var(--sans);font-size:12px;font-weight:600;color:var(--haze);background:transparent;border:0;padding:6px 12px;border-radius:6px;cursor:pointer;transition:.15s;}
+.seg button.on{background:var(--thread);color:#15203f;}
+.seg button:hover:not(.on){color:var(--chalk);}
+.seg button:focus-visible{outline:2px solid var(--thread-soft);}
+
+/* divider slides */
+.divider .dnum{font-family:var(--mono);font-size:128px;font-weight:800;line-height:.86;color:rgba(224,165,61,.15);}
+.divider .dtitle{font-size:46px;font-weight:800;letter-spacing:-.022em;margin-top:2px;max-width:900px;}
+.divider .dtx{margin-top:14px;font-size:17px;color:var(--haze);max-width:760px;line-height:1.55;}
+.obj{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.obj li{display:flex;gap:13px;align-items:flex-start;font-size:15px;line-height:1.4;}
+.obj .ob{flex:none;font-family:var(--mono);font-weight:700;color:var(--thread);font-size:13px;
+  background:var(--denim-2);border:1px solid var(--line-strong);padding:3px 8px;border-radius:6px;}
+
+/* TOOL 1 order fulfillment */
+.ofp-track{position:relative;display:flex;justify-content:space-between;margin:6px 8px 0;}
+.ofp-track::before{content:"";position:absolute;top:21px;left:21px;right:21px;height:2px;background:var(--line-strong);}
+.ofp-prog{position:absolute;top:21px;left:21px;height:2px;background:var(--thread);width:0;transition:width .4s;z-index:1;}
+.ofp-node{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;width:135px;}
+.ofp-dot{width:42px;height:42px;border-radius:50%;background:var(--denim-2);border:2px solid var(--line-strong);display:grid;place-items:center;font-family:var(--mono);font-weight:700;color:var(--haze);transition:.3s;}
+.ofp-node.done .ofp-dot{background:rgba(79,191,147,.18);border-color:var(--mint);color:var(--mint);}
+.ofp-node.cur .ofp-dot{background:var(--thread);border-color:var(--thread);color:#15203f;box-shadow:0 0 0 5px var(--thread-soft);transform:scale(1.07);}
+.ofp-lab{margin-top:9px;font-size:11.5px;line-height:1.2;color:var(--haze);max-width:122px;text-align:center;}
+.ofp-node.cur .ofp-lab{color:var(--chalk);font-weight:600;}
+.ofp-fn{margin-top:3px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;}
+.fn-sales{color:var(--sky);}.fn-acct{color:var(--thread);}.fn-mfg{color:var(--mint);}
+.ofp-detail{margin-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+/* TOOL 2 pyramid */
+.pyr{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.tier{display:grid;place-items:center;cursor:pointer;transition:.2s;color:var(--chalk);text-align:center;font-weight:700;font-size:14px;}
+.tier small{display:block;font-size:10px;font-weight:500;color:rgba(238,242,250,.72);margin-top:2px;}
+.tier.t1{width:360px;height:98px;clip-path:polygon(50% 0,78% 100%,22% 100%);background:rgba(155,134,224,.24);padding-top:30px;}
+.tier.t2{width:560px;height:80px;clip-path:polygon(22% 0,78% 0,90% 100%,10% 100%);background:rgba(92,156,224,.24);}
+.tier.t3{width:760px;height:80px;clip-path:polygon(10% 0,90% 0,100% 100%,0 100%);background:rgba(79,191,147,.22);}
+.tier:hover{filter:brightness(1.2);}
+.tier.sel{filter:brightness(1.32) saturate(1.2);}
+.tier.sel small{color:#fff;}
+
+/* TOOL 3 payroll */
+.pr{display:grid;grid-template-columns:290px 1fr;gap:18px;}
+.pr-form{display:flex;flex-direction:column;gap:10px;}
+.pr-2{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.pr-out{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.check{background:#0e1530;border:1px solid var(--line-strong);border-radius:10px;padding:12px 14px;font-family:var(--mono);}
+.check .hd{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--thread);margin-bottom:6px;}
+.check .ln{display:flex;justify-content:space-between;font-size:12px;padding:1.5px 0;color:var(--haze);}
+.check .ln b{color:var(--chalk);font-weight:600;}
+.check .net{margin-top:6px;padding-top:6px;border-top:1px dashed var(--stitch);font-size:14px;}
+.check .net b{color:var(--mint);}
+.pr-table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:11px;}
+.pr-table th{text-align:right;color:var(--haze);font-weight:600;padding:3px 6px;border-bottom:1px solid var(--line-strong);font-size:10px;}
+.pr-table th:first-child{text-align:left;}
+.pr-table td{text-align:right;padding:3px 6px;border-bottom:1px solid var(--line);color:#cdd6ea;}
+.pr-table td:first-child{text-align:left;color:var(--chalk);}
+.routebox{border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-size:11.5px;color:var(--haze);}
+.routebox .h{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--thread);margin-bottom:3px;display:flex;align-items:center;gap:6px;}
+
+/* TOOL 4 MIS */
+.mis-table{width:100%;border-collapse:collapse;font-size:12.5px;}
+.mis-table th{color:var(--haze);font-weight:600;text-align:right;padding:6px 9px;border-bottom:1.5px solid var(--line-strong);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;}
+.mis-table th:first-child,.mis-table th:nth-child(2){text-align:left;}
+.mis-table td{text-align:right;padding:5px 9px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;}
+.mis-table td:first-child,.mis-table td:nth-child(2){text-align:left;font-family:var(--sans);}
+.mis-table tr.prodrow td:first-child{color:var(--thread);font-weight:700;}
+.mis-table tr.tot td{border-top:1.5px solid var(--line-strong);color:var(--chalk);font-weight:700;}
+.ratio{font-family:var(--mono);font-weight:700;padding:1px 8px;border-radius:5px;display:inline-block;min-width:44px;text-align:center;}
+.ratio.up{background:rgba(79,191,147,.16);color:var(--mint);}
+.ratio.dn{background:rgba(224,120,86,.16);color:var(--rust);}
+
+/* TOOL 5 voyage */
+.voy{display:grid;grid-template-columns:288px 1fr;gap:18px;}
+.voy-controls{display:flex;flex-direction:column;gap:12px;}
+.voy-row .hd{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;}
+.voy-row .hd b{font-family:var(--mono);color:var(--thread);}
+.voy-right{display:flex;flex-direction:column;gap:11px;}
+.pnl{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;}
+.pnl .cell{background:var(--denim-1);border:1px solid var(--line);border-radius:9px;padding:8px 11px;}
+.pnl .cell .k{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--haze);}
+.pnl .cell .v{font-family:var(--mono);font-size:17px;font-weight:700;margin-top:2px;}
+
+/* TOOL 6 dashboard */
+.dash-kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;}
+.kcard{background:var(--denim-1);border:1px solid var(--line);border-radius:12px;padding:11px 13px;}
+.kcard .k{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--haze);}
+.kcard .v{font-family:var(--mono);font-size:21px;font-weight:700;margin-top:3px;}
+.kcard .delta{font-size:10.5px;font-family:var(--mono);margin-top:1px;}
+.up{color:var(--mint);}.down{color:var(--rust);}
+.dash-charts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:11px;}
+.chartbox{background:var(--denim-1);border:1px solid var(--line);border-radius:12px;padding:11px 13px;}
+.chartbox .ct{font-size:12px;font-weight:700;color:var(--chalk);margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;}
+.chartbox .ct span{font-size:10px;color:var(--haze);font-weight:500;}
+canvas{display:block;width:100%;}
+
+/* TOOL 7 enterprise */
+.ent{display:grid;grid-template-columns:1fr 326px;gap:20px;align-items:center;}
+.ent svg{width:100%;height:auto;}
+.ent .detail h4{font-size:19px;margin:8px 0 6px;}
+.ent .detail p{font-size:13.5px;color:var(--haze);line-height:1.5;}
+.ent .detail .ex{margin-top:10px;font-size:12.5px;color:#cdd6ea;background:var(--denim-2);border:1px solid var(--line);border-radius:9px;padding:9px 12px;line-height:1.45;}
+.entseg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;}
+.entbtn{font-family:var(--sans);font-size:12.5px;font-weight:600;text-align:left;color:var(--chalk);background:var(--denim-1);border:1px solid var(--line-strong);border-radius:9px;padding:9px 11px;cursor:pointer;transition:.14s;display:flex;align-items:center;gap:8px;}
+.entbtn:hover{border-color:var(--thread);}
+.entbtn.on{background:var(--thread);color:#15203f;border-color:var(--thread);}
+.entbtn .sw{width:11px;height:11px;border-radius:3px;flex:none;}
+
+/* TOOL 8 ROI */
+.roi{display:grid;grid-template-columns:312px 1fr;gap:22px;}
+.roi-controls{display:flex;flex-direction:column;gap:14px;}
+.roi-out{display:flex;flex-direction:column;gap:13px;justify-content:center;}
+.roi-big{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.roi-stat{background:var(--denim-1);border:1px solid var(--line);border-radius:12px;padding:13px 16px;}
+.roi-stat.accent{border-color:rgba(224,165,61,.4);background:linear-gradient(180deg,rgba(224,165,61,.1),var(--denim-1));}
+.roi-stat .k{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--haze);}
+.roi-stat .v{font-family:var(--mono);font-size:25px;font-weight:700;margin-top:3px;}
+.bar2{height:24px;border-radius:7px;overflow:hidden;display:flex;border:1px solid var(--line);}
+
+/* TOOL 9 time/space matrix */
+.tsm{display:grid;grid-template-columns:1fr 246px;gap:18px;}
+.tsm-grid{display:grid;grid-template-columns:104px 1fr 1fr;grid-template-rows:30px 1fr 1fr;gap:7px;}
+.tsm-axis{display:grid;place-items:center;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--haze);text-align:center;line-height:1.2;}
+.tsm-axis.v{writing-mode:vertical-rl;transform:rotate(180deg);}
+.quad{background:rgba(33,47,85,.38);border:1.5px dashed var(--line-strong);border-radius:11px;padding:9px 10px;min-height:118px;transition:.15s;cursor:pointer;}
+.quad.hot{border-color:var(--thread);background:rgba(224,165,61,.09);}
+.quad .qh{font-size:10.5px;font-weight:700;color:var(--thread);margin-bottom:6px;letter-spacing:.02em;}
+.quad .drop{display:flex;flex-wrap:wrap;gap:5px;}
+.tile{font-size:11px;font-weight:600;padding:5px 9px;border-radius:7px;background:var(--denim-2);border:1px solid var(--line-strong);cursor:pointer;transition:.12s;}
+.tile.sel{background:var(--thread);color:#15203f;border-color:var(--thread);}
+.tile.placed{background:rgba(79,191,147,.16);border-color:var(--mint);color:var(--mint);cursor:default;}
+.tile.wrong{animation:shake .35s;}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.tray{display:flex;flex-direction:column;gap:9px;}
+.tray .tt{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--haze);}
+.pool{display:flex;flex-wrap:wrap;gap:6px;}
+
+/* TOOL 10 quiz */
+.quiz{max-width:860px;margin:0 auto;width:100%;}
+.q-prog{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:12px;color:var(--haze);font-family:var(--mono);}
+.q-bar{height:5px;border-radius:999px;background:var(--denim-2);overflow:hidden;flex:1;margin:0 14px;}
+.q-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--thread),var(--thread-2));width:0;transition:.4s;}
+.q-text{font-size:21px;font-weight:700;line-height:1.32;margin-bottom:15px;}
+.q-opts{display:flex;flex-direction:column;gap:9px;}
+.opt{text-align:left;font-family:var(--sans);font-size:15px;color:var(--chalk);background:var(--denim-1);border:1px solid var(--line-strong);border-radius:11px;padding:12px 15px;cursor:pointer;transition:.14s;display:flex;gap:12px;align-items:center;}
+.opt:hover:not(:disabled){border-color:var(--thread);background:var(--denim-2);}
+.opt .ltr{width:25px;height:25px;border-radius:7px;background:var(--denim-2);display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:13px;color:var(--haze);flex:none;}
+.opt.correct{border-color:var(--mint);background:rgba(79,191,147,.12);}
+.opt.correct .ltr{background:var(--mint);color:#0c1124;}
+.opt.wrong{border-color:var(--rust);background:rgba(224,120,86,.12);}
+.opt.wrong .ltr{background:var(--rust);color:#0c1124;}
+.opt:disabled{cursor:default;}
+.q-fb{margin-top:13px;padding:12px 16px;border-radius:11px;font-size:14px;line-height:1.5;display:none;color:#cdd6ea;}
+.q-fb.show{display:block;}
+.q-fb.ok{background:rgba(79,191,147,.1);border:1px solid rgba(79,191,147,.35);}
+.q-fb.no{background:rgba(224,120,86,.1);border:1px solid rgba(224,120,86,.35);}
+.q-fb b{color:var(--chalk);}
+.q-score{text-align:center;padding-top:10px;}
+.q-score .big{font-family:var(--mono);font-size:64px;font-weight:800;color:var(--thread);line-height:1;}
+.q-score .rt{font-size:19px;font-weight:700;margin:8px 0 4px;}
+.q-score .ds{color:var(--haze);font-size:14px;margin-bottom:18px;}
+.legend-dot{width:10px;height:10px;border-radius:3px;display:inline-block;}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="deck" role="application" aria-label="IS 340 Chapter 2 presentation">
+<!-- ===== SLIDE 1 · TITLE ===== -->
+<section class="slide active ticks" style="justify-content:center">
+  <div class="eyebrow">IS 340 · Management Information Systems</div>
+  <div style="margin-top:16px">
+    <span class="tag">Chapter 2 · Live demo deck</span>
+    <h1 style="font-size:60px;font-weight:800;letter-spacing:-.03em;line-height:1.02;margin-top:16px;max-width:1000px">Global E-business <span class="hl">&amp;</span> Collaboration</h1>
+    <p class="s-sub" style="font-size:18px;margin-top:15px">Essentials of MIS, 14th Edition — Kenneth&nbsp;C.&nbsp;Laudon &amp; Jane&nbsp;P.&nbsp;Laudon. How firms run on information systems, link the enterprise, and collaborate to compete.</p>
+  </div>
+  <div class="row wrap" style="margin-top:28px;gap:10px">
+    <span class="chip"><span class="d"></span>54 slides</span>
+    <span class="chip"><span class="d" style="background:var(--sky)"></span>10 live tools you can run</span>
+    <span class="chip"><span class="d" style="background:var(--mint)"></span>No coding required</span>
+  </div>
+  <p class="dim small" style="margin-top:22px">Move with the arrow keys <b>‹ ›</b> or the buttons in the corner. Watch for the brass <b class="hl">LIVE TOOL</b> tag — those slides are fully interactive.</p>
+</section>
+
+<!-- ===== SLIDE 2 · ROADMAP ===== -->
+<section class="slide">
+  <div class="eyebrow">Chapter roadmap <span class="sec">/ five questions</span></div>
+  <h2 class="s-title">What this chapter answers</h2>
+  <div class="stitch"></div>
+  <div class="s-body"><div class="grid g2" style="gap:24px;align-items:center">
+    <ul class="obj">
+      <li><span class="ob">2·1</span><span>What major features of a business matter for understanding information systems?</span></li>
+      <li><span class="ob">2·2</span><span>How do systems serve different management groups, and how do enterprise-linking systems improve performance?</span></li>
+      <li><span class="ob">2·3</span><span>Why are collaboration, social business, and knowledge management so important — and what tools do they use?</span></li>
+      <li><span class="ob">2·4</span><span>What is the role of the information systems function in a business?</span></li>
+      <li><span class="ob">2·5</span><span>How will MIS help my career?</span></li>
+    </ul>
+    <div class="col">
+      <div class="card accent"><h3><span class="ico">★</span>Four real-world cases</h3>
+        <p>Sharp Corporation · Tokyo&nbsp;2020 e-governance · Videoconferencing (Zoom &amp; Cisco) · Should companies embrace social business?</p></div>
+      <div class="card"><h3><span class="ico" style="background:rgba(92,156,224,.18);color:var(--sky)">▸</span>Ten tools to run live</h3>
+        <p class="small">Order-fulfillment simulator · systems pyramid · payroll TPS · MIS report builder · voyage DSS · exec dashboard · enterprise-app explorer · collaboration ROI · time/space matrix · knowledge-check quiz.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ===== SLIDE 3 · SHARP INTRO ===== -->
+<section class="slide">
+  <div class="eyebrow">Opening case <span class="sec">/ 2·0</span></div>
+  <h2 class="s-title sm">Enterprise social networking remakes Sharp Corporation</h2>
+  <div class="stitch"></div>
+  <div class="s-body"><div class="grid g2">
+    <div class="card"><h3><span class="ico">S</span>The company</h3>
+      <p>A Japanese multinational making LCDs, multifunction printers, calculators, sensors and more. A Foxconn subsidiary since 2016 with 50,000+ employees. Its philosophy: use innovative technology to serve people worldwide — so <b class="hl">sharing information is essential</b>.</p></div>
+    <div class="card"><h3><span class="ico" style="background:rgba(224,120,86,.18);color:var(--rust)">!</span>The bind</h3>
+      <p>New Asian rivals squeezed razor-thin margins in electronic manufacturing. Worse, a rigid top-down culture kept employees and managers from sharing ideas — throttling the very innovation Sharp depends on.</p></div>
+  </div>
+  <p class="lead" style="margin-top:18px">The question running through this chapter: <span class="hl">how do information systems — and the way people work — let a firm innovate, execute, and compete?</span></p>
+  </div>
+</section>
+
+<!-- ===== SLIDE 4 · SHARP PROBLEM ===== -->
+<section class="slide">
+  <div class="eyebrow">Opening case <span class="sec">/ the problem</span></div>
+  <h2 class="s-title sm">A top-down culture inside a knowledge business</h2>
+  <div class="stitch"></div>
+  <div class="s-body"><div class="grid g2" style="align-items:center;gap:26px">
+    <ul class="bul">
+      <li>Decisions were made at the top; <b>directives flowed only downward</b>.</li>
+      <li>Lower-level staff couldn't play leadership roles or share ideas freely.</li>
+      <li>Younger employees wanted systems to exchange opinions openly.</li>
+      <li>New competitors and thin margins demanded faster innovation.</li>
+    </ul>
+    <div class="card pad-sm">
+      <div class="lab" style="margin-bottom:10px">Chapter-opening lens · People · Organization · Technology</div>
+      <div class="grid g3" style="gap:9px">
+        <div class="routebox"><div class="h">Problem</div>Hierarchical, one-way culture; new competitors</div>
+        <div class="routebox"><div class="h" style="color:var(--sky)">Org &amp; people</div>Redesign knowledge-sharing; change culture</div>
+        <div class="routebox"><div class="h" style="color:var(--mint)">Technology</div>A platform for two-way dialogue</div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ===== SLIDE 5 · SHARP SOLUTION ===== -->
+<section class="slide">
+  <div class="eyebrow">Opening case <span class="sec">/ the fix &amp; results</span></div>
+  <h2 class="s-title sm">Microsoft Yammer — plus a real culture change</h2>
+  <div class="stitch"></div>
+  <div class="s-body"><div class="grid g3">
+    <div class="card"><h3><span class="ico">Y</span>What Yammer did</h3><p class="small">An enterprise social network: groups, shared &amp; edited documents, a company news feed, and a searchable People Directory of skills and expertise. It links to SharePoint and Office&nbsp;365.</p></div>
+    <div class="card"><h3><span class="ico" style="background:rgba(92,156,224,.18);color:var(--sky)">↑</span>Adoption</h3><p class="small">Voluntary pilot in Feb 2013 → <b class="hl-sky">6,000</b> adopters within months → <b class="hl-sky">10,000+</b> users. Next: all domestic staff, then overseas.</p></div>
+    <div class="card"><h3><span class="ico" style="background:rgba(79,191,147,.18);color:var(--mint)">✓</span>The payoff</h3><p class="small">Information now flows up <i>and</i> down. Cross-department, cross-region conversations. Staff feedback feeds product development — a genuine cultural shift.</p></div>
+  </div>
+  <div class="card accent" style="margin-top:16px"><p class="lead" style="font-size:16px">New technology alone wouldn't have solved it. Sharp had to change its <span class="hl">culture and business processes</span> for knowledge-sharing — and the technology made those changes possible.</p></div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 6 · DIVIDER 2-1 ===== -->
+<section class="slide divider ticks" style="justify-content:center">
+  <div class="eyebrow">Learning objective</div>
+  <div class="dnum">2·1</div>
+  <div class="dtitle">The features of a business</div>
+  <p class="dtx">Functions, entities, processes, hierarchy, and environment — the anatomy you need before information systems make sense.</p>
+</section>
+
+<!-- ===== SLIDE 7 · WHAT IS A BUSINESS ===== -->
+<section class="slide">
+  <div class="eyebrow">2·1 — Foundations <span class="sec">/ what is a business?</span></div>
+  <h2 class="s-title">A business is a value-creating machine</h2>
+  <div class="stitch"></div>
+  <div class="s-body">
+    <p class="lead">A <b class="hl">business</b> is a formal organization that produces products or services to sell at a price greater than their cost. Customers pay because they receive value at least equal to that price.</p>
+    <div class="row cen" style="margin-top:24px;gap:0;justify-content:space-between">
+      <div class="card pad-sm" style="flex:1;text-align:center"><div class="lab">From suppliers</div><div style="font-weight:700;margin-top:5px">Inputs &amp; resources</div></div>
+      <span class="hl" style="font-size:26px;padding:0 14px">→</span>
+      <div class="card pad-sm accent" style="flex:1;text-align:center"><div class="lab" style="color:var(--thread)">Employees + processes</div><div style="font-weight:700;margin-top:5px">Add value</div></div>
+      <span class="hl" style="font-size:26px;padding:0 14px">→</span>
+      <div class="card pad-sm" style="flex:1;text-align:center"><div class="lab">To customers</div><div style="font-weight:700;margin-top:5px">Products &amp; services</div></div>
+    </div>
+    <p class="muted small" style="margin-top:20px">Nonprofits and government agencies don't chase profit, but they still consume resources, add value, and deliver outputs — and their information systems look remarkably similar to private industry's.</p>
+  </div>
+</section>
+
+<!-- ===== SLIDE 8 · FOUR FUNCTIONS ===== -->
+<section class="slide">
+  <div class="eyebrow">2·1 — Foundations <span class="sec">/ Figure 2.1</span></div>
+  <h2 class="s-title">Every firm runs on four functions</h2>
+  <div class="stitch"></div>
+  <div class="s-body"><div class="grid g4">
+    <div class="card"><h3><span class="ico" style="background:rgba(79,191,147,.18);color:var(--mint)">1</span>Manufacturing &amp; production</h3><p class="small">Arranges people, machines, and processes to make the product or deliver the service.</p></div>
+    <div class="card"><h3><span class="ico" style="background:rgba(92,156,224,.18);color:var(--sky)">2</span>Sales &amp; marketing</h3><p class="small">Attracts customers, sells the product, and handles after-sales issues like warranties.</p></div>
+    <div class="card"><h3><span class="ico">3</span>Finance &amp; accounting</h3><p class="small">Tracks orders, invoices, disbursements, payroll — and seeks credit and financing.</p></div>
+    <div class="card"><h3><span class="ico" style="background:rgba(155,134,224,.18);color:var(--violet)">4</span>Human resources</h3><p class="small">Recruits, hires, trains, and retains the people who do all of the above.</p></div>
+  </div>
+  <p class="muted small" style="margin-top:18px">In a tiny firm one person does all four. Larger firms build a department for each — but no business escapes the four.</p>
+  </div>
+</section>
+
+<!-- ===== SLIDE 9 · FIVE ENTITIES ===== -->
+<section class="slide">
+  <div class="eyebrow">2·1 — Foundations <span class="sec">/ basic entities</span></div>
+  <h2 class="s-title">Five things every business must track</h2>
+  <div class="stitch"></div>
+  <div class="s-body">
+    <div class="grid" style="grid-template-columns:repeat(5,1fr);gap:13px">
+      <div class="card pad-sm" style="text-align:center"><div class="ico" style="margin:0 auto 8px">▣</div><b>Suppliers</b></div>
+      <div class="card pad-sm" style="text-align:center"><div class="ico" style="margin:0 auto 8px;background:rgba(92,156,224,.18);color:var(--sky)">◉</div><b>Customers</b></div>
+      <div class="card pad-sm" style="text-align:center"><div class="ico" style="margin:0 auto 8px;background:rgba(155,134,224,.18);color:var(--violet)">♟</div><b>Employees</b></div>
+      <div class="card pad-sm" style="text-align:center"><div class="ico" style="margin:0 auto 8px;background:rgba(79,191,147,.18);color:var(--mint)">$</div><b>Invoices &amp; payments</b></div>
+      <div class="card pad-sm" style="text-align:center"><div class="ico" style="margin:0 auto 8px;background:rgba(224,120,86,.18);color:var(--rust)">▤</div><b>Products &amp; services</b></div>
+    </div>
+    <p class="lead" style="margin-top:24px">A firm manages countless details, but these five are the foundation. Next: the <span class="hl">processes</span> that connect them.</p>
+  </div>
+</section>
+<!-- ===== SLIDE 10 · BUSINESS PROCESSES ===== -->
+<section class="slide">
+  <div class="eyebrow">2·1 — Foundations <span class="sec">/ business processes</span></div>
+  <h2 class="s-title">Business processes: how work actually gets done</h2>
+  <div class="stitch"></div>
+  <div class="s-body">
+    <p class="lead">A <b class="hl">business process</b> is a logically related set of activities that defines how a specific task is performed — the unique way a firm coordinates work, information, and knowledge.</p>
+    <div class="grid g4" style="margin-top:20px">
+      <div class="card pad-sm"><div class="lab" style="color:var(--mint)">Manufacturing</div><ul class="bul small" style="margin-top:8px;gap:6px"><li>Assemble the product</li><li>Check for quality</li><li>Produce bills of materials</li></ul></div>
+      <div class="card pad-sm"><div class="lab" style="color:var(--sky)">Sales &amp; marketing</div><ul class="bul small" style="margin-top:8px;gap:6px"><li>Identify customers</li><li>Make customers aware</li><li>Sell the product</li></ul></div>
+      <div class="card pad-sm"><div class="lab" style="color:var(--thread)">Finance &amp; accounting</div><ul class="bul small" style="margin-top:8px;gap:6px"><li>Pay creditors</li><li>Create financial statements</li><li>Manage cash accounts</li></ul></div>
+      <div class="card pad-sm"><div class="lab" style="color:var(--violet)">Human resources</div><ul class="bul small" style="margin-top:8px;gap:6px"><li>Hire employees</li><li>Evaluate performance</li><li>Enroll in benefits</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 11 · ORDER FULFILLMENT CONCEPT ===== -->
+<section class="slide">
+  <div class="eyebrow">2·1 — Foundations <span class="sec">/ Figure 2.2</span></div>
+  <h2 class="s-title">One "simple" order crosses three functions</h2>
+  <div class="stitch"></div>
+  <div class="s-body"><div class="grid g2" style="align-items:center;gap:26px">
+    <div>
+      <p class="lead">Fulfilling a customer order looks simple — but it threads through <b class="hl-sky">sales</b>, <b class="hl">accounting</b>, and <b class="hl-mint">manufacturing</b>, each step depending on fast, accurate information.</p>
+      <p class="muted" style="margin-top:14px">Because it also touches delivery firms and the customer, order fulfillment is both <b class="hl">cross-functional</b> and <b class="hl">interorganizational</b> — it crosses the boundaries of the firm itself.</p>
+    </div>
+    <div class="card accent"><div class="lab" style="color:var(--thread);margin-bottom:9px">Why it matters</div>
+      <p>A firm's efficiency depends on how well these processes are designed and coordinated. Good processes are a <b class="hl">competitive strength</b>; outdated ones are liabilities. The next slide lets you walk the whole flow.</p></div>
+  </div></div>
+</section>
+
+<!-- ===== SLIDE 12 · TOOL 1 ORDER FULFILLMENT SIMULATOR ===== -->
+<section class="slide">
+  <div class="eyebrow">Live tool · 01 <span class="sec">/ order fulfillment</span></div>
+  <h2 class="s-title sm">Walk an order through the firm</h2>
+  <div class="s-body">
+    <div class="console">
+      <span class="console-tag"><span class="dot"></span>Live tool</span>
+      <span class="console-hint">Press Advance or Play</span>
+      <div class="ofp-track" id="ofp-track">
+        <div class="ofp-prog" id="ofp-prog"></div>
+        <div class="ofp-node" data-i="0"><div class="ofp-dot">1</div><div class="ofp-lab">Generate order</div><div class="ofp-fn fn-sales">Sales</div></div>
+        <div class="ofp-node" data-i="1"><div class="ofp-dot">2</div><div class="ofp-lab">Submit order</div><div class="ofp-fn fn-sales">Sales</div></div>
+        <div class="ofp-node" data-i="2"><div class="ofp-dot">3</div><div class="ofp-lab">Check credit</div><div class="ofp-fn fn-acct">Accounting</div></div>
+        <div class="ofp-node" data-i="3"><div class="ofp-dot">4</div><div class="ofp-lab">Approve credit</div><div class="ofp-fn fn-acct">Accounting</div></div>
+        <div class="ofp-node" data-i="4"><div class="ofp-dot">5</div><div class="ofp-lab">Assemble product</div><div class="ofp-fn fn-mfg">Manufacturing</div></div>
+        <div class="ofp-node" data-i="5"><div class="ofp-dot">6</div><div class="ofp-lab">Ship product</div><div class="ofp-fn fn-mfg">Manufacturing</div></div>
+        <div class="ofp-node" data-i="6"><div class="ofp-dot">7</div><div class="ofp-lab">Generate invoice</div><div class="ofp-fn fn-acct">Accounting</div></div>
+      </div>
+      <div class="row cen" style="margin-top:16px;gap:11px">
+        <button class="btn" id="ofp-adv">Advance ›</button>
+        <button class="btn ghost" id="ofp-play">▶ Play</button>
+        <button class="btn ghost" id="ofp-reset">Reset</button>
+        <span class="mono small muted" id="ofp-status" style="margin-left:4px">Step 0 of 7 — press Advance to begin</span>
+      </div>
+      <div class="ofp-detail">
+        <div class="card pad-sm"><div class="lab" id="ofp-stepname" style="color:var(--thread)">The process</div><p class="small" id="ofp-what" style="color:#cdd6ea">Each step hands the order to the next function. Start the simulation to see what happens at each stage.</p></div>
+        <div class="card pad-sm"><div class="lab">Information that flows</div><p class="small mono" id="ofp-info" style="color:var(--haze)">— waiting to begin —</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 13 · HOW IT ENHANCES PROCESSES ===== -->
+<section class="slide">
+  <div class="eyebrow">2·1 — Foundations <span class="sec">/ IT &amp; processes</span></div>
+  <h2 class="s-title">How information technology rewires a process</h2>
+  <div class="stitch"></div>
+  <div class="s-body"><div class="grid g3">
+    <div class="card"><h3><span class="ico">⚙</span>Automate steps</h3><p>Tasks once done by hand — checking credit, generating an invoice and shipping order — run automatically.</p></div>
+    <div class="card"><h3><span class="ico" style="background:rgba(92,156,224,.18);color:var(--sky)">⇄</span>Change the flow</h3><p>More people share information; sequential steps become simultaneous; delays in decision-making disappear.</p></div>
+    <div class="card"><h3><span class="ico" style="background:rgba(79,191,147,.18);color:var(--mint)">✦</span>New business models</h3><p>It enables things impossible before — ordering a book from Amazon, streaming a song from Apple Music.</p></div>
+  </div>
+  <p class="muted small" style="margin-top:18px">Analyze a process and you understand how a business truly works — and how to change it for greater efficiency, innovation, and customer service.</p>
+  </div>
+</section>
+
+<!-- ===== SLIDE 14 · FIRM HIERARCHY ===== -->
+<section class="slide">
+  <div class="eyebrow">2·1 — Foundations <span class="sec">/ Figure 2.3</span></div>
+  <h2 class="s-title">Authority concentrates as you climb</h2>
+  <div class="stitch"></div>
+  <div class="s-body"><div class="grid g3">
+    <div class="card"><h3><span class="ico" style="background:rgba(155,134,224,.18);color:var(--violet)">▲</span>Senior management</h3><p>Makes long-range strategic decisions about products and services; answers for the firm's financial performance.</p></div>
+    <div class="card"><h3><span class="ico" style="background:rgba(92,156,224,.18);color:var(--sky)">◆</span>Middle management</h3><p>Carries out the programs and plans of senior management; runs functional areas and departments.</p></div>
+    <div class="card"><h3><span class="ico" style="background:rgba(79,191,147,.18);color:var(--mint)">●</span>Operational management</h3><p>Monitors the daily activities of the business — the transactions that keep it running.</p></div>
+  </div>
+  <p class="muted small" style="margin-top:18px">Firms coordinate divisions by building a hierarchy in which responsibility and accountability concentrate at the top. You'll explore which systems serve each level in <b class="hl">tool 06</b>.</p>
+  </div>
+</section>
+
+<!-- ===== SLIDE 15 · INFO NEEDS + WORKERS ===== -->
+<section class="slide">
+  <div class="eyebrow">2·1 — Foundations <span class="sec">/ who needs what</span></div>
+  <h2 class="s-title sm">Different levels, different information needs</h2>
+  <div class="stitch"></div>
+  <div class="s-body"><div class="grid g2" style="gap:24px">
+    <div class="col">
+      <div class="card pad-sm"><b class="hl-vio">Senior</b> <span class="muted small">— summary information: gross revenue, sales by product group and region, overall profitability.</span></div>
+      <div class="card pad-sm"><b class="hl-sky">Middle</b> <span class="muted small">— department results: sales by the salesforce, factory output, employment levels, monthly revenue.</span></div>
+      <div class="card pad-sm"><b class="hl-mint">Operational</b> <span class="muted small">— transaction detail: parts in inventory today, hours logged by each employee.</span></div>
+    </div>
+    <div class="card">
+      <div class="lab" style="margin-bottom:10px">Three kinds of worker</div>
+      <ul class="bul small" style="gap:11px">
+        <li><b>Knowledge workers</b> — engineers, scientists, architects who design products and create new knowledge.</li>
+        <li><b>Data workers</b> — secretaries and clerks who handle administrative paperwork at every level.</li>
+        <li><b>Production &amp; service workers</b> — who actually make the product and deliver the service.</li>
+      </ul>
+    </div>
+  </div></div>
+</section>
+
+<!-- ===== SLIDE 16 · BUSINESS ENVIRONMENT ===== -->
+<section class="slide">
+  <div class="eyebrow">2·1 — Foundations <span class="sec">/ Figure 2.4</span></div>
+  <h2 class="s-title">No business operates in a vacuum</h2>
+  <div class="stitch"></div>
+  <div class="s-body"><div class="grid g2" style="gap:24px;align-items:center">
+    <div>
+      <p class="lead">A firm depends on its environment for capital, labor, customers, technology, and stable markets — and must constantly monitor and respond to it.</p>
+      <p class="muted small" style="margin-top:14px">When businesses fail, it is often because they didn't respond to environmental change. The Internet made the CD obsolete; smartphones displaced film cameras and then digital cameras.</p>
+    </div>
+    <div class="col">
+      <div class="card pad-sm"><div class="lab" style="color:var(--thread)">Immediate environment</div><div class="row wrap" style="gap:7px;margin-top:9px"><span class="chip"><span class="d"></span>Customers</span><span class="chip"><span class="d"></span>Suppliers</span><span class="chip"><span class="d"></span>Competitors</span><span class="chip"><span class="d"></span>Stockholders</span><span class="chip"><span class="d"></span>Regulators</span></div></div>
+      <div class="card pad-sm"><div class="lab" style="color:var(--sky)">General environment</div><div class="row wrap" style="gap:7px;margin-top:9px"><span class="chip"><span class="d" style="background:var(--sky)"></span>Economy</span><span class="chip"><span class="d" style="background:var(--sky)"></span>Politics</span><span class="chip"><span class="d" style="background:var(--sky)"></span>Technology &amp; science</span><span class="chip"><span class="d" style="background:var(--sky)"></span>International change</span></div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ===== SLIDE 17 · ROLE OF IS ===== -->
+<section class="slide">
+  <div class="eyebrow">2·1 — Foundations <span class="sec">/ why firms invest</span></div>
+  <h2 class="s-title">Six reasons firms invest in information systems</h2>
+  <div class="stitch"></div>
+  <div class="s-body">
+    <div class="grid g3" style="gap:13px">
+      <div class="card pad-sm"><h3 style="font-size:14.5px"><span class="ico">1</span>Operational excellence</h3><p class="small">Productivity, efficiency, agility.</p></div>
+      <div class="card pad-sm"><h3 style="font-size:14.5px"><span class="ico">2</span>New products &amp; services</h3><p class="small">Build what didn't exist before.</p></div>
+      <div class="card pad-sm"><h3 style="font-size:14.5px"><span class="ico">3</span>Customer intimacy</h3><p class="small">Personalize sales, service, marketing.</p></div>
+      <div class="card pad-sm"><h3 style="font-size:14.5px"><span class="ico">4</span>Better decisions</h3><p class="small">Accuracy and speed.</p></div>
+      <div class="card pad-sm"><h3 style="font-size:14.5px"><span class="ico">5</span>Competitive advantage</h3><p class="small">Do what rivals can't.</p></div>
+      <div class="card pad-sm"><h3 style="font-size:14.5px"><span class="ico">6</span>Survival</h3><p class="small">Some systems are simply required.</p></div>
+    </div>
+    <p class="muted small" style="margin-top:18px">Until the mid-1950s, firms ran on paper. Since then, information and its flow have moved steadily from manual to digital systems.</p>
+  </div>
+</section>
+
+<!-- ===== SLIDE 18 · DIVIDER 2·2 ===== -->
+<section class="slide divider" style="justify-content:center">
+  <div class="eyebrow">Part two <span class="sec">/ systems &amp; the enterprise</span></div>
+  <div class="dnum">2·2</div>
+  <div class="dtitle">How systems serve management groups — and link the whole enterprise</div>
+  <p class="dtx">Different levels of a firm make different decisions, so they need different systems. We'll meet TPS, MIS, DSS and ESS — then the enterprise applications that tie them together.</p>
+  <div class="row wrap" style="margin-top:22px;gap:9px">
+    <span class="chip"><span class="d"></span>TPS</span>
+    <span class="chip"><span class="d" style="background:var(--sky)"></span>MIS &amp; DSS</span>
+    <span class="chip"><span class="d" style="background:var(--violet)"></span>ESS</span>
+    <span class="chip"><span class="d" style="background:var(--mint)"></span>Enterprise apps</span>
+  </div>
+</section>
+
+<!-- ===== SLIDE 19 · MANAGEMENT GROUPS OVERVIEW ===== -->
+<section class="slide">
+  <div class="eyebrow">2·2 — Management groups <span class="sec">/ who needs what</span></div>
+  <h2 class="s-title">Each level of management needs its own system</h2>
+  <div class="stitch"></div>
+  <div class="s-body">
+    <div class="grid g3" style="gap:14px">
+      <div class="card"><h3><span class="ico" style="background:rgba(155,134,224,.18);color:var(--violet)">▲</span>Senior management</h3>
+        <p>Strategic, long-range decisions. Needs summary information and external trends. Served by <b class="hl-vio">ESS</b>.</p></div>
+      <div class="card"><h3><span class="ico" style="background:rgba(92,156,224,.18);color:var(--sky)">◆</span>Middle management</h3>
+        <p>Monitors and controls. Needs specific results by function. Served by <b class="hl-sky">MIS &amp; DSS</b>.</p></div>
+      <div class="card"><h3><span class="ico" style="background:rgba(79,191,147,.18);color:var(--mint)">●</span>Operational management</h3>
+        <p>Runs daily activity. Needs transaction-level facts. Served by <b class="hl-mint">TPS</b>.</p></div>
+    </div>
+    <p class="muted small" style="margin-top:18px">No single system can provide everything an organization needs — which is why a typical firm runs several types at once, each tuned to the decisions of a particular group.</p>
+  </div>
+</section>
+
+<!-- ===== SLIDE 20 · TPS CONCEPT ===== -->
+<section class="slide">
+  <div class="eyebrow">2·2 — Transaction processing <span class="sec">/ TPS</span></div>
+  <h2 class="s-title">Transaction Processing Systems keep the lights on</h2>
+  <div class="stitch"></div>
+  <div class="s-body"><div class="grid g2" style="gap:24px;align-items:center">
+    <div>
+      <p class="lead">A <b class="hl">TPS</b> performs and records the daily routine transactions a business runs on — sales entry, payroll, reservations, shipping.</p>
+      <ul class="bul" style="margin-top:14px">
+        <li>Answers routine questions: <i>How many parts are in inventory? What happened to Mr. Williams's payment?</i></li>
+        <li>Tasks and criteria are predefined and highly structured.</li>
+        <li>A TPS feeds data to almost every other system in the firm.</li>
+        <li>If a TPS goes down for hours, a firm — think UPS package tracking or an airline's reservations — can be crippled.</li>
+      </ul>
+    </div>
+    <div class="card accent"><div class="lab" style="color:var(--thread)">Figure 2.5 — a payroll TPS</div>
+      <p class="small" style="margin-top:8px;color:#cdd6ea">A timecard (name, ID, hours) is one transaction. It updates the employee <b>master file</b>, then the data are recombined to print paychecks, build management reports, post to the general ledger, and report to government agencies.</p>
+      <p class="small mono muted" style="margin-top:10px">timecard → master file → paychecks · reports · ledger · gov't</p>
+    </div>
+  </div></div>
+</section>
+
+<!-- ===== SLIDE 21 · TOOL 2 PAYROLL TPS ===== -->
+<section class="slide">
+  <div class="eyebrow">2·2 — Live tool 2 <span class="sec">/ transaction processing</span></div>
+  <h2 class="s-title sm">Run a payroll TPS</h2>
+  <div class="console" style="margin-top:14px">
+    <span class="console-tag"><span class="dot"></span>Live tool</span>
+    <span class="console-hint">Enter a timecard → process the transaction</span>
+    <div class="pr">
+      <div class="pr-form">
+        <div><label class="lab">Employee name</label><input class="fld" id="pr-name" value="J. Rivera"></div>
+        <div class="pr-2">
+          <div><label class="lab">Emp #</label><input class="fld" id="pr-id" value="20471"></div>
+          <div><label class="lab">Pay rate ($/hr)</label><input class="fld" id="pr-rate" type="number" value="28" min="0" step="0.5"></div>
+        </div>
+        <div><label class="lab">Hours worked this week</label><input class="fld" id="pr-hours" type="number" value="46" min="0" step="0.5"></div>
+        <label class="row cen" style="gap:9px;font-size:12.5px;color:var(--haze);cursor:pointer"><input type="checkbox" id="pr-ot" checked style="width:16px;height:16px;accent-color:var(--thread)">Pay overtime (1.5× over 40 hrs)</label>
+        <div class="row" style="gap:9px;margin-top:2px">
+          <button class="btn" id="pr-run">Process transaction</button>
+          <button class="btn ghost sm" id="pr-reset">Reset file</button>
+        </div>
+        <div class="row" style="gap:9px">
+          <div class="routebox" style="flex:1"><div class="h"><span class="legend-dot" style="background:var(--sky)"></span>General ledger</div><span id="pr-gl">awaiting run</span></div>
+          <div class="routebox" style="flex:1"><div class="h"><span class="legend-dot" style="background:var(--mint)"></span>Gov't agencies</div><span id="pr-gov">awaiting run</span></div>
+        </div>
+      </div>
+      <div class="col" style="gap:12px">
+        <div class="pr-out">
+          <div class="check" id="pr-check">
+            <div class="hd">Employee paycheck</div>
+            <div class="ln">Gross pay <b id="pr-gross">—</b></div>
+            <div class="ln">Federal tax <b id="pr-fed">—</b></div>
+            <div class="ln">FICA 6.2% <b id="pr-fica">—</b></div>
+            <div class="ln">Medicare 1.45% <b id="pr-medi">—</b></div>
+            <div class="ln">State tax <b id="pr-state">—</b></div>
+            <div class="ln net">Net pay <b id="pr-net">—</b></div>
+          </div>
+          <div>
+            <div class="lab">Management report — payroll master file</div>
+            <table class="pr-table"><thead><tr><th>Employee</th><th>Gross</th><th>Net</th><th>YTD</th></tr></thead>
+            <tbody id="pr-master"><tr><td colspan="4" style="color:var(--haze-dim);text-align:center;padding:14px 0">No transactions yet</td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 22 · MIS CONCEPT ===== -->
+<section class="slide">
+  <div class="eyebrow">2·2 — Business intelligence <span class="sec">/ MIS</span></div>
+  <h2 class="s-title">Management Information Systems turn transactions into reports</h2>
+  <div class="stitch"></div>
+  <div class="s-body"><div class="grid g2" style="gap:24px;align-items:center">
+    <div>
+      <p class="lead"><b class="hl">Business intelligence</b> is the data and tools that help managers make informed decisions. <b class="hl-sky">MIS</b> is the slice that serves middle management.</p>
+      <ul class="bul" style="margin-top:13px">
+        <li>MIS summarize and report on basic operations using data from the TPS.</li>
+        <li>Reports run on a regular schedule, increasingly delivered online.</li>
+        <li>They answer routine, predefined questions — simple summaries and comparisons, not heavy modeling.</li>
+      </ul>
+    </div>
+    <div class="card"><div class="lab" style="color:var(--thread)">Figure 2.6 — how an MIS gets its data</div>
+      <div class="col" style="gap:8px;margin-top:10px">
+        <div class="row cen" style="gap:8px"><span class="chip" style="font-size:11px"><span class="d" style="background:var(--mint)"></span>Order processing</span><span class="muted">→</span></div>
+        <div class="row cen" style="gap:8px"><span class="chip" style="font-size:11px"><span class="d" style="background:var(--mint)"></span>Materials / MRP</span><span class="muted">→</span><span class="tag">MIS files</span><span class="muted">→</span><span class="chip" style="font-size:11px"><span class="d"></span>Reports</span></div>
+        <div class="row cen" style="gap:8px"><span class="chip" style="font-size:11px"><span class="d" style="background:var(--mint)"></span>General ledger</span><span class="muted">→</span></div>
+      </div>
+      <p class="small muted" style="margin-top:11px">Three TPS feed summarized data to the MIS, which hands managers the right report. Next slide: build one of those reports yourself.</p>
+    </div>
+  </div></div>
+</section>
+
+<!-- ===== SLIDE 23 · TOOL 3 MIS REPORT ===== -->
+<section class="slide">
+  <div class="eyebrow">2·2 — Live tool 3 <span class="sec">/ MIS reporting</span></div>
+  <h2 class="s-title sm">Build a sample MIS sales report</h2>
+  <div class="console" style="margin-top:12px">
+    <span class="console-tag"><span class="dot"></span>Live tool</span>
+    <span class="console-hint">Edit any blue actual/planned number — totals &amp; ratios recompute</span>
+    <div class="row cen" style="justify-content:space-between;margin-bottom:6px">
+      <div class="small muted">Consolidated Consumer Products Corp. — Sales by Product &amp; Region, 2019. Actual ÷ Planned ≥ 1.00 is <b class="hl-mint">on target</b>; below is <b class="hl-rust">under</b>.</div>
+      <button class="btn ghost sm" id="mis-reset">Reset figures</button>
+    </div>
+    <table class="mis-table">
+      <thead><tr><th>Code</th><th>Product / Region</th><th>Actual sales</th><th>Planned</th><th>Actual vs Planned</th></tr></thead>
+      <tbody id="mis-body"></tbody>
+    </table>
+    <p class="small mono muted" id="mis-summary" style="margin-top:9px">—</p>
+  </div>
+</section>
+
+<!-- ===== SLIDE 24 · DSS CONCEPT ===== -->
+<section class="slide">
+  <div class="eyebrow">2·2 — Business intelligence <span class="sec">/ DSS</span></div>
+  <h2 class="s-title">Decision-Support Systems tackle the non-routine</h2>
+  <div class="stitch"></div>
+  <div class="s-body"><div class="grid g2" style="gap:24px;align-items:center">
+    <div>
+      <p class="lead">A <b class="hl">DSS</b> attacks problems that are unique and rapidly changing, where the path to a solution isn't fully defined in advance.</p>
+      <p class="muted small" style="margin-top:12px"><i>What happens to production schedules if we double December sales? What if a factory slips six months?</i> DSS use internal TPS/MIS data plus external sources, and lean on models.</p>
+    </div>
+    <div class="card accent"><div class="lab" style="color:var(--thread)">Figure 2.8 — a voyage-estimating DSS</div>
+      <p class="small" style="margin-top:8px;color:#cdd6ea">A global shipper uses one daily to bid on contracts. It weighs ship/time costs (fuel, labor, capital), freight rates, and port expenses against speed, distance and cargo capacity.</p>
+      <p class="small muted" style="margin-top:9px"><i>Which vessel, at what rate, maximizes profit? What is the optimal speed?</i> You'll answer exactly that next.</p>
+    </div>
+  </div></div>
+</section>
+
+<!-- ===== SLIDE 25 · TOOL 4 VOYAGE DSS ===== -->
+<section class="slide">
+  <div class="eyebrow">2·2 — Live tool 4 <span class="sec">/ model-driven DSS</span></div>
+  <h2 class="s-title sm">Optimize a shipping voyage</h2>
+  <div class="console" style="margin-top:12px">
+    <span class="console-tag"><span class="dot"></span>Live tool</span>
+    <span class="console-hint">Drag the sliders, or let the model find the most profitable speed</span>
+    <div class="voy">
+      <div class="voy-controls">
+        <div class="voy-row"><div class="hd"><span>Cruising speed</span><b><span id="voy-speed-v">15</span> kn</b></div><input type="range" id="voy-speed" min="8" max="24" value="15" step="1"></div>
+        <div class="voy-row"><div class="hd"><span>Voyage distance</span><b><span id="voy-dist-v">6,200</span> nm</b></div><input type="range" id="voy-dist" min="1000" max="12000" value="6200" step="100"></div>
+        <div class="voy-row"><div class="hd"><span>Freight rate</span><b>$<span id="voy-rate-v">62</span>/ton</b></div><input type="range" id="voy-rate" min="20" max="140" value="62" step="1"></div>
+        <div class="voy-row"><div class="hd"><span>Cargo quantity</span><b><span id="voy-qty-v">28,000</span> t</b></div><input type="range" id="voy-qty" min="5000" max="60000" value="28000" step="500"></div>
+        <div class="voy-row"><div class="hd"><span>Fuel cost</span><b>$<span id="voy-fuel-v">540</span>/ton</b></div><input type="range" id="voy-fuel" min="200" max="900" value="540" step="10"></div>
+        <button class="btn" id="voy-opt" style="margin-top:2px">Find optimal speed ▸</button>
+      </div>
+      <div class="voy-right">
+        <div class="chartbox"><div class="ct">Profit vs. speed <span id="voy-opt-note">model curve</span></div><canvas id="voy-canvas" height="150"></canvas></div>
+        <div class="pnl">
+          <div class="cell"><div class="k">Voyage days</div><div class="v" id="voy-days">—</div></div>
+          <div class="cell"><div class="k">Revenue</div><div class="v hl-sky" id="voy-rev">—</div></div>
+          <div class="cell"><div class="k">Total cost</div><div class="v hl-rust" id="voy-cost">—</div></div>
+          <div class="cell"><div class="k">Profit</div><div class="v" id="voy-profit">—</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 26 · ESS / DASHBOARD CONCEPT ===== -->
+<section class="slide">
+  <div class="eyebrow">2·2 — Business intelligence <span class="sec">/ ESS</span></div>
+  <h2 class="s-title">Executive Support Systems &amp; the digital dashboard</h2>
+  <div class="stitch"></div>
+  <div class="s-body"><div class="grid g2" style="gap:24px;align-items:center">
+    <div>
+      <p class="lead"><b class="hl">ESS</b> help senior managers with strategic, non-routine decisions — long-term trends inside the firm and out.</p>
+      <ul class="bul" style="margin-top:13px">
+        <li>They pull summarized data from MIS and DSS plus external events (tax laws, competitors).</li>
+        <li>They filter, compress and track the data that matter most, often through a <b class="hl">portal</b>.</li>
+        <li>A <b class="hl">digital dashboard</b> shows key performance indicators on one screen.</li>
+      </ul>
+    </div>
+    <div class="card"><div class="lab" style="color:var(--thread)">Valero's Refining Dashboard</div>
+      <p class="small" style="margin-top:8px;color:#cdd6ea">The world's largest independent refiner watches plant reliability, inventory, safety and energy in real time — then drills down from executive level to a single refinery to one system-operator's display.</p>
+      <p class="small muted" style="margin-top:9px">Next: pilot a live executive dashboard with charts and drill-downs.</p>
+    </div>
+  </div></div>
+</section>
+
+<!-- ===== SLIDE 27 · TOOL 5 EXECUTIVE DASHBOARD ===== -->
+<section class="slide">
+  <div class="eyebrow">2·2 — Live tool 5 <span class="sec">/ executive support</span></div>
+  <h2 class="s-title sm">Pilot an executive dashboard</h2>
+  <div class="console" style="margin-top:10px">
+    <span class="console-tag"><span class="dot"></span>Live tool</span>
+    <span class="console-hint">Switch quarter or region to drill down — KPIs and charts update live</span>
+    <div class="row cen" style="gap:14px;margin-bottom:4px;flex-wrap:wrap">
+      <div class="row cen" style="gap:7px"><span class="lab" style="margin:0">Quarter</span><div class="seg" id="dash-q"><button data-q="0" class="on">Q1</button><button data-q="1">Q2</button><button data-q="2">Q3</button><button data-q="3">Q4</button></div></div>
+      <div class="row cen" style="gap:7px"><span class="lab" style="margin:0">Region</span><div class="seg" id="dash-r"><button data-r="all" class="on">All</button><button data-r="na">N. America</button><button data-r="eu">Europe</button><button data-r="apac">APAC</button></div></div>
+    </div>
+    <div class="dash-kpis">
+      <div class="kcard"><div class="k">Revenue</div><div class="v hl" id="dash-rev">—</div><div class="delta" id="dash-rev-d">—</div></div>
+      <div class="kcard"><div class="k">ROI</div><div class="v hl-sky" id="dash-roi">—</div><div class="delta" id="dash-roi-d">—</div></div>
+      <div class="kcard"><div class="k">On-time</div><div class="v" id="dash-ontime">—</div><div class="delta" id="dash-ontime-d">—</div></div>
+      <div class="kcard"><div class="k">Cust. sat.</div><div class="v hl-mint" id="dash-csat">—</div><div class="delta" id="dash-csat-d">—</div></div>
+      <div class="kcard"><div class="k">Safety idx</div><div class="v hl-vio" id="dash-safety">—</div><div class="delta" id="dash-safety-d">—</div></div>
+    </div>
+    <div class="dash-charts">
+      <div class="chartbox"><div class="ct">Revenue by region <span>$M</span></div><canvas id="dash-bar" height="118"></canvas></div>
+      <div class="chartbox"><div class="ct">Revenue trend <span>6 periods</span></div><canvas id="dash-line" height="118"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 28 · TOOL 6 MANAGEMENT LEVELS & SYSTEMS ===== -->
+<section class="slide">
+  <div class="eyebrow">2·2 — Live tool 6 <span class="sec">/ tying it together</span></div>
+  <h2 class="s-title sm">Which system serves which level?</h2>
+  <div class="console" style="margin-top:12px">
+    <span class="console-tag"><span class="dot"></span>Live tool</span>
+    <span class="console-hint">Click a layer of the pyramid</span>
+    <div class="grid" style="grid-template-columns:1fr 360px;gap:24px;align-items:center">
+      <div class="pyr" id="pyr">
+        <div class="tier t1" data-level="senior">Senior management<small>strategic decisions</small></div>
+        <div class="tier t2" data-level="middle">Middle management<small>scientists &amp; knowledge workers</small></div>
+        <div class="tier t3" data-level="operational">Operational management<small>production, service &amp; data workers</small></div>
+      </div>
+      <div class="card" id="pyr-detail" style="min-height:228px">
+        <div class="lab" id="pyr-title" style="color:var(--thread)">Select a level</div>
+        <h3 id="pyr-role" style="font-size:21px;margin:6px 0 10px">The firm as a hierarchy</h3>
+        <p class="small" id="pyr-needs" style="color:#cdd6ea;line-height:1.55">Business organizations have three principal levels, and information systems serve each one. Click a layer to see who works there, what information they need, and which system supports them.</p>
+        <div class="routebox" style="margin-top:12px"><div class="h">Serving system</div><span id="pyr-system">—</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 29 · ENTERPRISE APPLICATIONS INTRO ===== -->
+<section class="slide">
+  <div class="eyebrow">2·2 — Linking the enterprise <span class="sec">/ four applications</span></div>
+  <h2 class="s-title">Enterprise applications stitch the silos together</h2>
+  <div class="stitch"></div>
+  <div class="s-body">
+    <p class="lead" style="margin-bottom:14px">Firms grow by organic expansion and acquisition, ending up with a patchwork of older systems. <b class="hl">Enterprise applications</b> span functional areas and all levels of management to run processes across — and beyond — the firm.</p>
+    <div class="grid g4" style="gap:12px">
+      <div class="card pad-sm"><h3 style="font-size:14px"><span class="ico" style="background:rgba(224,165,61,.18)">E</span>Enterprise (ERP)</h3><p class="small">Integrates manufacturing, finance, sales, HR into one data repository.</p></div>
+      <div class="card pad-sm"><h3 style="font-size:14px"><span class="ico" style="background:rgba(92,156,224,.18);color:var(--sky)">S</span>Supply chain (SCM)</h3><p class="small">Coordinates suppliers, purchasers, distributors and logistics.</p></div>
+      <div class="card pad-sm"><h3 style="font-size:14px"><span class="ico" style="background:rgba(79,191,147,.18);color:var(--mint)">C</span>Customer (CRM)</h3><p class="small">Aligns sales, marketing &amp; service around the customer.</p></div>
+      <div class="card pad-sm"><h3 style="font-size:14px"><span class="ico" style="background:rgba(155,134,224,.18);color:var(--violet)">K</span>Knowledge (KMS)</h3><p class="small">Captures and shares know-how across the firm.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 30 · TOOL 7 ENTERPRISE APP EXPLORER ===== -->
+<section class="slide">
+  <div class="eyebrow">2·2 — Live tool 7 <span class="sec">/ enterprise architecture</span></div>
+  <h2 class="s-title sm">Explore the enterprise application architecture</h2>
+  <div class="console" style="margin-top:10px">
+    <span class="console-tag"><span class="dot"></span>Live tool</span>
+    <span class="console-hint">Pick an application to see what it spans</span>
+    <div class="ent">
+      <svg viewBox="0 0 560 300" role="img" aria-label="Enterprise application architecture">
+        <!-- external nodes -->
+        <g font-family="var(--sans)">
+          <rect id="node-sup" x="6" y="120" width="92" height="60" rx="9" fill="rgba(92,156,224,.12)" stroke="rgba(173,194,235,.28)"/>
+          <text x="52" y="146" fill="#97A6C9" font-size="11" text-anchor="middle">Suppliers</text>
+          <text x="52" y="161" fill="#97A6C9" font-size="11" text-anchor="middle">&amp; partners</text>
+          <rect id="node-cus" x="462" y="120" width="92" height="60" rx="9" fill="rgba(79,191,147,.12)" stroke="rgba(173,194,235,.28)"/>
+          <text x="508" y="146" fill="#97A6C9" font-size="11" text-anchor="middle">Customers,</text>
+          <text x="508" y="161" fill="#97A6C9" font-size="11" text-anchor="middle">distributors</text>
+        </g>
+        <!-- function boxes -->
+        <g id="fn-boxes" font-family="var(--sans)" font-size="10.5" text-anchor="middle" fill="#cdd6ea">
+          <rect x="120" y="128" width="78" height="44" rx="7" fill="var(--denim-2)" stroke="rgba(173,194,235,.28)"/><text x="159" y="147">Sales &amp;</text><text x="159" y="160">marketing</text>
+          <rect x="206" y="128" width="78" height="44" rx="7" fill="var(--denim-2)" stroke="rgba(173,194,235,.28)"/><text x="245" y="147">Mfg &amp;</text><text x="245" y="160">production</text>
+          <rect x="292" y="128" width="78" height="44" rx="7" fill="var(--denim-2)" stroke="rgba(173,194,235,.28)"/><text x="331" y="147">Finance &amp;</text><text x="331" y="160">accounting</text>
+          <rect x="378" y="128" width="78" height="44" rx="7" fill="var(--denim-2)" stroke="rgba(173,194,235,.28)"/><text x="417" y="147">Human</text><text x="417" y="160">resources</text>
+        </g>
+        <!-- app bands -->
+        <rect id="er-kms" class="band" x="120" y="40" width="336" height="34" rx="9" fill="rgba(155,134,224,.16)" stroke="rgba(155,134,224,.5)" stroke-width="1.5"/>
+        <text x="288" y="61" fill="#cbbff0" font-size="11.5" text-anchor="middle" font-weight="700" pointer-events="none">Knowledge Management Systems</text>
+        <rect id="er-erp" class="band" x="120" y="84" width="336" height="34" rx="9" fill="rgba(224,165,61,.16)" stroke="rgba(224,165,61,.5)" stroke-width="1.5"/>
+        <text x="288" y="105" fill="#f2c36b" font-size="11.5" text-anchor="middle" font-weight="700" pointer-events="none">Enterprise Systems (ERP)</text>
+        <rect id="er-scm" class="band" x="44" y="190" width="240" height="34" rx="9" fill="rgba(92,156,224,.16)" stroke="rgba(92,156,224,.5)" stroke-width="1.5"/>
+        <text x="164" y="211" fill="#a8cdf2" font-size="11.5" text-anchor="middle" font-weight="700" pointer-events="none">Supply Chain Mgmt</text>
+        <rect id="er-crm" class="band" x="292" y="190" width="224" height="34" rx="9" fill="rgba(79,191,147,.16)" stroke="rgba(79,191,147,.5)" stroke-width="1.5"/>
+        <text x="404" y="211" fill="#8fe0c0" font-size="11.5" text-anchor="middle" font-weight="700" pointer-events="none">Customer Relationship Mgmt</text>
+      </svg>
+      <div class="detail">
+        <div class="entseg">
+          <button class="entbtn on" data-app="erp"><span class="sw" style="background:var(--thread)"></span>Enterprise (ERP)</button>
+          <button class="entbtn" data-app="scm"><span class="sw" style="background:var(--sky)"></span>Supply chain</button>
+          <button class="entbtn" data-app="crm"><span class="sw" style="background:var(--mint)"></span>Customer (CRM)</button>
+          <button class="entbtn" data-app="kms"><span class="sw" style="background:var(--violet)"></span>Knowledge (KMS)</button>
+        </div>
+        <h4 id="ent-title" class="hl">Enterprise systems (ERP)</h4>
+        <p id="ent-desc">Integrate manufacturing, finance, sales and HR into a single software system with one shared data repository, so information no longer sits fragmented across many systems.</p>
+        <div class="ex" id="ent-ex"><b>Order flow:</b> a customer order triggers the warehouse to pick and ship, the factory to replenish, and accounting to invoice — all from one record.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 31 · INTRANETS & EXTRANETS ===== -->
+<section class="slide">
+  <div class="eyebrow">2·2 — Lighter-weight integration <span class="sec">/ intranets &amp; extranets</span></div>
+  <h2 class="s-title">Intranets and extranets: integration without the heavy lift</h2>
+  <div class="stitch"></div>
+  <div class="s-body"><div class="grid g2">
+    <div class="card"><h3><span class="ico">in</span>Intranets</h3>
+      <p>Internal company websites accessible only to employees. Same technologies as the Internet, often just a private area of a larger company site.</p>
+      <p class="small muted" style="margin-top:10px"><b class="hl">Example:</b> Bank of America's HR intranet lets staff review benefits, track time, and find career-development resources.</p></div>
+    <div class="card"><h3><span class="ico" style="background:rgba(92,156,224,.18);color:var(--sky)">ex</span>Extranets</h3>
+      <p>Company websites opened to authorized vendors and suppliers, often to coordinate the flow of supplies into production.</p>
+      <p class="small muted" style="margin-top:10px">Enterprise applications are powerful but costly and hard to implement — intranets and extranets are a faster way to share information with partners.</p></div>
+  </div></div>
+</section>
+
+<!-- ===== SLIDE 32 · E-BUSINESS / E-COMMERCE / E-GOV ===== -->
+<section class="slide">
+  <div class="eyebrow">2·2 — Going digital <span class="sec">/ e-business</span></div>
+  <h2 class="s-title">E-business, e-commerce &amp; e-government</h2>
+  <div class="stitch"></div>
+  <div class="s-body"><div class="grid g3" style="gap:14px">
+    <div class="card"><h3><span class="ico">eB</span>E-business</h3><p>Using digital technology and the Internet to execute the firm's major business processes — internal management and coordination with partners.</p></div>
+    <div class="card"><h3><span class="ico" style="background:rgba(92,156,224,.18);color:var(--sky)">eC</span>E-commerce</h3><p>The slice of e-business that buys and sells goods and services online, plus the advertising, payment, security and delivery around it.</p></div>
+    <div class="card"><h3><span class="ico" style="background:rgba(79,191,147,.18);color:var(--mint)">eG</span>E-government</h3><p>Internet and networking technology that connects government agencies with citizens, businesses and other arms of government — and empowers citizens with access.</p></div>
+  </div>
+  <p class="muted small" style="margin-top:16px">The next case shows e-government in action: how hosting the Olympic Games pushed Japan to modernize its public services.</p>
+  </div>
+</section>
+
+<!-- ===== SLIDE 33 · TOKYO 2020 CASE — SYSTEMS ===== -->
+<section class="slide">
+  <div class="eyebrow">Case study <span class="sec">/ e-governance for Tokyo 2020</span></div>
+  <h2 class="s-title sm">Japan embraces e-governance tools for Tokyo 2020</h2>
+  <div class="stitch"></div>
+  <div class="s-body">
+    <p class="small muted" style="margin-bottom:12px">By 2018 Japan ranked <b class="hl">10th of 193 countries</b> in the UN e-government survey. With visitors expected to jump from 28.7M (2017) toward 40M, public–private cooperation modernized the city's digital services.</p>
+    <div class="grid g3" style="gap:11px">
+      <div class="card pad-sm"><div class="lab" style="color:var(--thread)">NEC · Identity verification</div><p class="small">Facial recognition clears 300,000+ athletes, staff and press. An IC-chip lanyard is matched to a live camera image in <b class="hl">0.3 seconds</b>.</p></div>
+      <div class="card pad-sm"><div class="lab" style="color:var(--sky)">Panasonic · Crowd Forecasting</div><p class="small">Analyzes images from police vehicles in the cloud to ease congestion and guide spectators to less-crowded exits.</p></div>
+      <div class="card pad-sm"><div class="lab" style="color:var(--mint)">JMA · Heatstroke Warning</div><p class="small">Big-data heat forecasts per ~125 m² unit; warnings above 28°C and danger alerts above 31°C sent to phones.</p></div>
+      <div class="card pad-sm"><div class="lab" style="color:var(--violet)">Electronic Visa System</div><p class="small">Online visa applications and payment; the system auto-evaluates applicant information to streamline issuance.</p></div>
+      <div class="card pad-sm"><div class="lab" style="color:var(--thread)">5G networks · NTT DoCoMo</div><p class="small">Massive connectivity, low latency, 2 Gbps transmission approved for widespread adoption.</p></div>
+      <div class="card pad-sm"><div class="lab" style="color:var(--sky)">NHK · 8K broadcast</div><p class="small">Real-time 8K (7,680×4,320) 360° drone streams ride the new 5G backbone.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 34 · TOKYO 2020 CASE — ANALYSIS ===== -->
+<section class="slide">
+  <div class="eyebrow">Case study <span class="sec">/ reading the system</span></div>
+  <h2 class="s-title sm">Tokyo 2020 — inputs, processes, outputs &amp; impact</h2>
+  <div class="stitch"></div>
+  <div class="s-body"><div class="grid g2" style="gap:20px">
+    <div class="card"><div class="lab" style="color:var(--thread)">Identity verification as a system</div>
+      <ul class="bul" style="margin-top:8px">
+        <li><b>Inputs:</b> a pre-registered facial image, the IC-chip lanyard, and a live camera capture at the kiosk.</li>
+        <li><b>Process:</b> compare lanyard photo to live image; decide accreditation in 0.3s.</li>
+        <li><b>Outputs:</b> grant or deny entry; faster checks; forgery and lost-pass misuse eliminated.</li>
+      </ul></div>
+    <div class="card"><div class="lab" style="color:var(--sky)">Why it matters</div>
+      <ul class="bul" style="margin-top:8px">
+        <li><b>Citizen–government bond:</b> faster, safer, more convenient services build trust and engagement.</li>
+        <li><b>Challenges:</b> privacy of biometric data, system reliability, integration and cost — addressed via public–private partnership and clear governance.</li>
+        <li><b>People · organization · technology:</b> government mandate and private expertise (people/org) met 5G, AI and cloud (technology).</li>
+      </ul></div>
+  </div></div>
+</section>
+
+<!-- ===== SLIDE 35 · DIVIDER 2·3 ===== -->
+<section class="slide divider" style="justify-content:center">
+  <div class="eyebrow">Part three <span class="sec">/ working together</span></div>
+  <div class="dnum">2·3</div>
+  <div class="dtitle">Collaboration, social business &amp; knowledge management</div>
+  <p class="dtx">With all these systems and data, how do people make sense of them, work toward common goals, and coordinate? We turn to the systems that help humans collaborate.</p>
+  <div class="row wrap" style="margin-top:22px;gap:9px">
+    <span class="chip"><span class="d"></span>Collaboration</span>
+    <span class="chip"><span class="d" style="background:var(--sky)"></span>Social business</span>
+    <span class="chip"><span class="d" style="background:var(--violet)"></span>Knowledge management</span>
+  </div>
+</section>
+
+<!-- ===== SLIDE 36 · WHAT IS COLLABORATION ===== -->
+<section class="slide">
+  <div class="eyebrow">2·3 — Foundations <span class="sec">/ collaboration &amp; teams</span></div>
+  <h2 class="s-title">What is collaboration?</h2>
+  <div class="stitch"></div>
+  <div class="s-body"><div class="grid g2" style="gap:24px;align-items:center">
+    <div>
+      <p class="lead"><b class="hl">Collaboration</b> is working with others to achieve shared and explicit goals. It focuses on accomplishing a task or mission.</p>
+      <ul class="bul" style="margin-top:13px">
+        <li>It can be short-lived (minutes) or long-term.</li>
+        <li>It can be one-to-one or many-to-many.</li>
+        <li>It happens within a business and between businesses.</li>
+      </ul>
+    </div>
+    <div class="card accent"><h3><span class="ico">T</span>Teams</h3>
+      <p>A team has a specific mission assigned to it — <i>win the game</i> or <i>increase online sales by 10%</i>. Members must collaborate to accomplish defined tasks and collectively achieve the mission. Teams are often short-lived, tied to the problem they tackle.</p></div>
+  </div></div>
+</section>
+
+<!-- ===== SLIDE 37 · WHY COLLABORATION MATTERS ===== -->
+<section class="slide">
+  <div class="eyebrow">2·3 — Drivers <span class="sec">/ why now</span></div>
+  <h2 class="s-title">Why collaboration matters more than ever</h2>
+  <div class="stitch"></div>
+  <div class="s-body">
+    <div class="grid g3" style="gap:12px">
+      <div class="card pad-sm"><h3 style="font-size:14px"><span class="ico">1</span>Changing nature of work</h3><p class="small">McKinsey: ~41% of the US labor force is in jobs where interaction is the primary value-adding activity.</p></div>
+      <div class="card pad-sm"><h3 style="font-size:14px"><span class="ico">2</span>Growth of professional work</h3><p class="small">Interaction jobs need close coordination and shared expertise to get work done.</p></div>
+      <div class="card pad-sm"><h3 style="font-size:14px"><span class="ico">3</span>Changing organization</h3><p class="small">Work is organized into teams that devise their own methods; decision-making is pushed down.</p></div>
+      <div class="card pad-sm"><h3 style="font-size:14px"><span class="ico">4</span>Changing scope of the firm</h3><p class="small">Ford: 199,000 people at 61 plants worldwide — global presence demands global teams.</p></div>
+      <div class="card pad-sm"><h3 style="font-size:14px"><span class="ico">5</span>Emphasis on innovation</h3><p class="small">Innovation is a group, social process — Gates and Jobs both built strong collaborative teams.</p></div>
+      <div class="card pad-sm"><h3 style="font-size:14px"><span class="ico">6</span>Changing culture of work</h3><p class="small">Diverse teams produce better output faster; crowdsourcing supports collaboration.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 38 · WHAT IS SOCIAL BUSINESS ===== -->
+<section class="slide">
+  <div class="eyebrow">2·3 — Social business <span class="sec">/ networks of conversations</span></div>
+  <h2 class="s-title">What is social business?</h2>
+  <div class="stitch"></div>
+  <div class="s-body">
+    <p class="lead" style="margin-bottom:13px"><b class="hl">Social business</b> uses social-networking platforms — Facebook, Twitter and internal corporate tools — to deepen interactions with employees, customers and suppliers. A key word is <b class="hl">conversations</b>: organizations are networks of conversations.</p>
+    <div class="grid g4" style="gap:10px">
+      <div class="card pad-sm"><div class="lab" style="color:var(--thread)">Social networks</div><p class="small">Connect through personal and business profiles.</p></div>
+      <div class="card pad-sm"><div class="lab" style="color:var(--sky)">Crowdsourcing</div><p class="small">Harness collective knowledge for new ideas.</p></div>
+      <div class="card pad-sm"><div class="lab" style="color:var(--mint)">Shared workspaces</div><p class="small">Coordinate projects, co-create content.</p></div>
+      <div class="card pad-sm"><div class="lab" style="color:var(--violet)">Blogs &amp; wikis</div><p class="small">Publish and access knowledge; discuss.</p></div>
+      <div class="card pad-sm"><div class="lab" style="color:var(--thread)">Social commerce</div><p class="small">Share opinions, purchase on social platforms.</p></div>
+      <div class="card pad-sm"><div class="lab" style="color:var(--sky)">File sharing</div><p class="small">Upload, share and comment on media.</p></div>
+      <div class="card pad-sm"><div class="lab" style="color:var(--mint)">Social marketing</div><p class="small">Interact with customers, derive insights.</p></div>
+      <div class="card pad-sm"><div class="lab" style="color:var(--violet)">Communities</div><p class="small">Discuss topics in open forums, share expertise.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 39 · BUSINESS BENEFITS ===== -->
+<section class="slide">
+  <div class="eyebrow">2·3 — The payoff <span class="sec">/ benefits</span></div>
+  <h2 class="s-title">Business benefits of collaboration &amp; social business</h2>
+  <div class="stitch"></div>
+  <div class="s-body"><div class="grid g2" style="gap:22px;align-items:center">
+    <ul class="numlist">
+      <li><span class="n">P</span><span class="tx"><b>Productivity.</b> <span>People working together capture expertise and solve problems faster, with fewer errors.</span></span></li>
+      <li><span class="n">Q</span><span class="tx"><b>Quality.</b> <span>Errors are caught and corrected faster; design and production delays shrink.</span></span></li>
+      <li><span class="n">I</span><span class="tx"><b>Innovation.</b> <span>More — and more diverse — ideas than the same people working alone.</span></span></li>
+      <li><span class="n">S</span><span class="tx"><b>Customer service.</b> <span>Issues get solved faster and more effectively together.</span></span></li>
+      <li><span class="n">$</span><span class="tx"><b>Financial performance.</b> <span>Collaborative firms show superior sales, growth and profitability.</span></span></li>
+    </ul>
+    <div class="col">
+      <div class="card accent"><div class="v mono" style="font-size:34px;font-weight:800;color:var(--thread)">&gt; 4×</div><p class="small" style="margin-top:4px">A global survey found collaboration-technology investments returned <b>more than four times</b> their cost (Frost &amp; Sullivan).</p></div>
+      <div class="card"><div class="v mono" style="font-size:34px;font-weight:800;color:var(--sky)">20–25%</div><p class="small" style="margin-top:4px">McKinsey: social technologies could raise the productivity of interaction workers by 20–25%.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ===== SLIDE 40 · TOOL 8 COLLABORATION ROI ===== -->
+<section class="slide">
+  <div class="eyebrow">2·3 — Live tool 8 <span class="sec">/ the business case</span></div>
+  <h2 class="s-title sm">Calculate collaboration ROI</h2>
+  <div class="console" style="margin-top:12px">
+    <span class="console-tag"><span class="dot"></span>Live tool</span>
+    <span class="console-hint">Adjust your team — see hours saved, value and return</span>
+    <div class="roi">
+      <div class="roi-controls">
+        <div class="voy-row"><div class="hd"><span>Team size</span><b><span id="roi-team-v">40</span> people</b></div><input type="range" id="roi-team" min="5" max="500" value="40" step="5"></div>
+        <div class="voy-row"><div class="hd"><span>Average salary</span><b>$<span id="roi-salary-v">75</span>k</b></div><input type="range" id="roi-salary" min="40" max="200" value="75" step="5"></div>
+        <div class="voy-row"><div class="hd"><span>Hours lost / person / week</span><b><span id="roi-hours-v">5</span> h</b></div><input type="range" id="roi-hours" min="1" max="15" value="5" step="1"></div>
+        <div class="voy-row"><div class="hd"><span>Efficiency gain from tools</span><b><span id="roi-gain-v">22</span>%</b></div><input type="range" id="roi-gain" min="5" max="40" value="22" step="1"></div>
+        <div class="voy-row"><div class="hd"><span>Tool cost / user / month</span><b>$<span id="roi-cost-v">12</span></b></div><input type="range" id="roi-cost" min="0" max="60" value="12" step="1"></div>
+      </div>
+      <div class="roi-out">
+        <div class="roi-big">
+          <div class="roi-stat"><div class="k">Hours saved / year</div><div class="v hl-sky" id="roi-hrs">—</div></div>
+          <div class="roi-stat"><div class="k">Value created / year</div><div class="v hl-mint" id="roi-value">—</div></div>
+          <div class="roi-stat"><div class="k">Tool cost / year</div><div class="v hl-rust" id="roi-toolcost">—</div></div>
+          <div class="roi-stat accent"><div class="k">Return on investment</div><div class="v hl" id="roi-mult">—</div></div>
+        </div>
+        <div>
+          <div class="lab">Cost vs. value created</div>
+          <div class="bar2" id="roi-bar"><div id="roi-bar-cost" style="background:var(--rust)"></div><div id="roi-bar-value" style="background:var(--mint)"></div></div>
+          <p class="small muted" id="roi-note" style="margin-top:8px">The textbook benchmark: collaboration tools tend to return more than 4× their cost.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 41 · COLLABORATIVE CULTURE ===== -->
+<section class="slide">
+  <div class="eyebrow">2·3 — Making it work <span class="sec">/ culture &amp; process</span></div>
+  <h2 class="s-title">Collaboration needs culture, not just tools</h2>
+  <div class="stitch"></div>
+  <div class="s-body"><div class="grid g2">
+    <div class="card"><h3><span class="ico" style="background:rgba(224,120,86,.18);color:var(--rust)">↓</span>Command-and-control</h3>
+      <p>Leaders decided; lower levels executed without questions. You communicated vertically so management could control the process. No rewards for teamwork. Many firms still work this way.</p></div>
+    <div class="card accent"><h3><span class="ico">↔</span>Collaborative culture</h3>
+      <p>Senior managers rely on teams to devise, create and build. Teams are rewarded for performance; middle managers build and coordinate teams. Culture and processes become more social — and leaders practice collaboration themselves.</p></div>
+  </div>
+  <p class="muted small" style="margin-top:16px">Collaboration won't happen spontaneously without a supportive culture and business processes — and technology alone can't fix poorly designed processes or entrenched behaviors.</p>
+  </div>
+</section>
+
+<!-- ===== SLIDE 42 · TOOLS & TECH PART 1 ===== -->
+<section class="slide">
+  <div class="eyebrow">2·3 — The toolkit <span class="sec">/ building blocks</span></div>
+  <h2 class="s-title">Tools for collaboration &amp; social business — part 1</h2>
+  <div class="stitch"></div>
+  <div class="s-body"><div class="grid g3" style="gap:14px">
+    <div class="card"><h3><span class="ico">@</span>Email &amp; IM</h3><p>Long the core of interaction work, on computers and mobile devices, with file-sharing built in. Email use is declining as messaging and social media take over.</p></div>
+    <div class="card"><h3><span class="ico" style="background:rgba(92,156,224,.18);color:var(--sky)">W</span>Wikis</h3><p>Let users add and edit content with no web-development skills. SAP runs a wiki so customers and developers stop asking the same questions repeatedly.</p></div>
+    <div class="card"><h3><span class="ico" style="background:rgba(155,134,224,.18);color:var(--violet)">3D</span>Virtual worlds</h3><p>Online 3-D environments (Second Life) where avatars meet. IBM, Cisco and Intel have used them for meetings, interviews and training.</p></div>
+  </div></div>
+</section>
+
+<!-- ===== SLIDE 43 · TOOLS & TECH PART 2 ===== -->
+<section class="slide">
+  <div class="eyebrow">2·3 — The toolkit <span class="sec">/ platforms</span></div>
+  <h2 class="s-title">Collaboration &amp; social business platforms — part 2</h2>
+  <div class="stitch"></div>
+  <div class="s-body"><div class="grid g4" style="gap:11px">
+    <div class="card pad-sm"><h3 style="font-size:14px"><span class="ico">V</span>Virtual meetings</h3><p class="small">Audio/video conferencing cuts travel — Heinz, GE and PepsiCo use it for briefings, training and strategy. High-end systems add telepresence.</p></div>
+    <div class="card pad-sm"><h3 style="font-size:14px"><span class="ico" style="background:rgba(92,156,224,.18);color:var(--sky)">☁</span>Cloud services</h3><p class="small">Google Drive, Docs and Sites; Microsoft OneDrive; Dropbox — web file storage with collaborative editing, mostly free.</p></div>
+    <div class="card pad-sm"><h3 style="font-size:14px"><span class="ico" style="background:rgba(79,191,147,.18);color:var(--mint)">▥</span>SharePoint &amp; Notes</h3><p class="small">Browser-based document and collaboration platforms with search, version control and social tools, integrated with Office.</p></div>
+    <div class="card pad-sm"><h3 style="font-size:14px"><span class="ico" style="background:rgba(155,134,224,.18);color:var(--violet)">◎</span>Enterprise social</h3><p class="small">Salesforce Chatter, Microsoft Yammer, Jive, Facebook Workplace and IBM Connections — Facebook-like, tuned for internal use.</p></div>
+  </div>
+  <p class="muted small" style="margin-top:15px">Enterprise social capabilities: profiles · content sharing · feeds &amp; notifications · groups &amp; team workspaces · tagging &amp; social bookmarking · permissions &amp; privacy.</p>
+  </div>
+</section>
+
+<!-- ===== SLIDE 44 · VIDEOCONFERENCING CASE ===== -->
+<section class="slide">
+  <div class="eyebrow">Case study <span class="sec">/ videoconferencing for everyone</span></div>
+  <h2 class="s-title sm">Videoconferencing: something for everyone</h2>
+  <div class="stitch"></div>
+  <div class="s-body">
+    <p class="small muted" style="margin-bottom:12px">Once limited to firms that could afford dedicated rooms, videoconferencing has been democratized — there's now a tier for every budget.</p>
+    <div class="grid g2" style="gap:18px">
+      <div class="card"><div class="lab" style="color:var(--sky)">Zoom — affordable &amp; easy</div>
+        <p class="small">Cloud video, audio, chat, screen-share and webinars. Free Basic up to 100 participants; business tiers <b class="hl">$14.99–$19.99/mo</b> per host. Scales to <b class="hl">1,000 video participants and 10,000 viewers</b>.</p>
+        <p class="small muted" style="margin-top:8px"><b>Nepris</b> uses Zoom to connect classrooms with industry experts; <b>FCTI</b>, a US ATM network, runs monthly board meetings on Zoom from low-cost rooms — joining even from delayed flights at airports.</p></div>
+      <div class="card"><div class="lab" style="color:var(--thread)">Cisco IX5000 — telepresence</div>
+        <p class="small">Immersive telepresence with HD video and theater-quality sound for <b class="hl">8 to 18 people</b>. Captures the whole room; needs half the power, install time and bandwidth of older systems.</p>
+        <p class="small muted" style="margin-top:8px">Six-seat studio lists at <b class="hl">$299,000</b>; the 18-seat studio at <b class="hl">$339,000</b>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 45 · TIME/SPACE MATRIX CONCEPT ===== -->
+<section class="slide">
+  <div class="eyebrow">2·3 — Choosing tools <span class="sec">/ the framework</span></div>
+  <h2 class="s-title">The time/space collaboration matrix</h2>
+  <div class="stitch"></div>
+  <div class="s-body"><div class="grid g2" style="gap:24px;align-items:center">
+    <div>
+      <p class="lead">With hundreds of tools available, how do you choose? The <b class="hl">time/space matrix</b> sorts the problem along two dimensions.</p>
+      <ul class="bul" style="margin-top:13px">
+        <li><b>Time</b> — do collaborators work at the same time (synchronous) or different times (asynchronous)? Midnight in New York is noon in Mumbai.</li>
+        <li><b>Place</b> — are they colocated or remote? Travel and dispersion make physical meetings hard.</li>
+      </ul>
+      <p class="small muted" style="margin-top:11px">A firm can occupy more than one cell — and some tools, like IBM Notes, span several.</p>
+    </div>
+    <div class="card"><div class="lab" style="color:var(--thread)">Figure 2.11 — four quadrants</div>
+      <div class="grid g2" style="gap:8px;margin-top:9px">
+        <div class="routebox"><div class="h">Same time · same place</div>Face-to-face — decision rooms, shared displays</div>
+        <div class="routebox"><div class="h">Same time · diff place</div>Remote — video, IM, shared screens</div>
+        <div class="routebox"><div class="h">Diff time · same place</div>Continuous task — team rooms, project mgmt</div>
+        <div class="routebox"><div class="h">Diff time · diff place</div>Coordination — email, wikis, calendars</div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ===== SLIDE 46 · TOOL 9 TIME/SPACE CLASSIFIER ===== -->
+<section class="slide">
+  <div class="eyebrow">2·3 — Live tool 9 <span class="sec">/ classify the tools</span></div>
+  <h2 class="s-title sm">Place each tool in the matrix</h2>
+  <div class="console" style="margin-top:10px">
+    <span class="console-tag"><span class="dot"></span>Live tool</span>
+    <span class="console-hint">Tap a tool, then tap the quadrant where it belongs</span>
+    <div class="tsm">
+      <div class="tsm-grid">
+        <div class="tsm-axis"></div>
+        <div class="tsm-axis">Same place<br>(colocated)</div>
+        <div class="tsm-axis">Different place<br>(remote)</div>
+        <div class="tsm-axis v">Same time</div>
+        <div class="quad" data-cell="ss"><div class="qh">Face-to-face</div><div class="drop" id="drop-ss"></div></div>
+        <div class="quad" data-cell="sd"><div class="qh">Remote interactions</div><div class="drop" id="drop-sd"></div></div>
+        <div class="tsm-axis v">Different time</div>
+        <div class="quad" data-cell="ds"><div class="qh">Continuous task</div><div class="drop" id="drop-ds"></div></div>
+        <div class="quad" data-cell="dd"><div class="qh">Communication + coordination</div><div class="drop" id="drop-dd"></div></div>
+      </div>
+      <div class="tray">
+        <div class="tt">Tools to place — <span id="tsm-score" class="hl mono">0 / 8</span></div>
+        <div class="pool" id="tsm-pool">
+          <button class="tile" data-c="ss">Decision room</button>
+          <button class="tile" data-c="ss">Shared wall display</button>
+          <button class="tile" data-c="sd">Video conferencing</button>
+          <button class="tile" data-c="sd">Instant messaging</button>
+          <button class="tile" data-c="ds">Project management</button>
+          <button class="tile" data-c="ds">Shift-work groupware</button>
+          <button class="tile" data-c="dd">Email</button>
+          <button class="tile" data-c="dd">Wikis</button>
+        </div>
+        <div class="q-fb" id="tsm-fb" style="margin-top:2px;padding:9px 12px"></div>
+        <div class="row" style="gap:8px"><button class="btn ghost sm" id="tsm-reset">Reset</button><button class="btn sm" id="tsm-show">Show answers</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 47 · 6-STEP CHECKLIST ===== -->
+<section class="slide">
+  <div class="eyebrow">2·3 — Manager's checklist <span class="sec">/ selecting tools</span></div>
+  <h2 class="s-title">Six steps to choose collaboration software</h2>
+  <div class="stitch"></div>
+  <div class="s-body"><div class="grid g2" style="gap:16px 26px">
+    <ul class="numlist">
+      <li><span class="n">1</span><span class="tx"><b>Locate your firm</b> <span>in the time/space matrix — you may occupy several cells.</span></span></li>
+      <li><span class="n">2</span><span class="tx"><b>List vendor products</b> <span>available for each cell where you face challenges.</span></span></li>
+      <li><span class="n">3</span><span class="tx"><b>Analyze cost vs. benefit</b> <span>— include training and IS-department involvement.</span></span></li>
+    </ul>
+    <ul class="numlist">
+      <li><span class="n">4</span><span class="tx"><b>Identify the risks</b> <span>to security and vulnerability — will the vendor survive 3–5 years?</span></span></li>
+      <li><span class="n">5</span><span class="tx"><b>Seek user input</b> <span>on implementation and training issues.</span></span></li>
+      <li><span class="n">6</span><span class="tx"><b>Make your shortlist</b> <span>and invite vendors to present.</span></span></li>
+    </ul>
+  </div>
+  <p class="muted small" style="margin-top:14px">Follow these and you'll invest in the right tools, at a price you can afford, within your risk tolerance — but the tools must also support genuinely productive ways of working.</p>
+  </div>
+</section>
+
+<!-- ===== SLIDE 48 · KM SYSTEMS & ECM ===== -->
+<section class="slide">
+  <div class="eyebrow">2·3 — Knowledge management <span class="sec">/ KMS &amp; ECM</span></div>
+  <h2 class="s-title">Systems for knowledge management</h2>
+  <div class="stitch"></div>
+  <div class="s-body"><div class="grid g2" style="gap:24px;align-items:center">
+    <div>
+      <p class="lead">Collaboration falters if the requisite knowledge isn't available. Knowledge comes in three forms:</p>
+      <ul class="bul" style="margin-top:12px">
+        <li><b class="hl">Structured</b> — formal documents, reports, presentations.</li>
+        <li><b class="hl">Semistructured</b> — email, memos, proposals, graphics, slides.</li>
+        <li><b class="hl">Tacit</b> — knowledge in employees' heads, rarely written down.</li>
+      </ul>
+      <p class="small muted" style="margin-top:11px">Experts estimate at least <b class="hl">80%</b> of an organization's business content is semistructured or unstructured.</p>
+    </div>
+    <div class="card accent"><div class="lab" style="color:var(--thread)">Figure 2.12 — an ECM system</div>
+      <p class="small" style="margin-top:8px;color:#cdd6ea"><b>Enterprise Content Management</b> systems manage all three knowledge types: capture, store/retrieve, tag, manage/review, distribute.</p>
+      <div class="row wrap" style="gap:6px;margin-top:9px">
+        <span class="chip" style="font-size:10.5px"><span class="d"></span>Create / capture</span>
+        <span class="chip" style="font-size:10.5px"><span class="d"></span>Tag</span>
+        <span class="chip" style="font-size:10.5px"><span class="d"></span>Store / retrieve</span>
+        <span class="chip" style="font-size:10.5px"><span class="d"></span>Distribute</span>
+      </div>
+      <p class="small muted" style="margin-top:9px">A key challenge is a good classification scheme so each object can be tagged and found. ECM also locates experts via profiles. Vendors: Open Text, EMC, IBM, Oracle.</p>
+    </div>
+  </div></div>
+</section>
+
+<!-- ===== SLIDE 49 · DIVIDER 2·4 ===== -->
+<section class="slide divider" style="justify-content:center">
+  <div class="eyebrow">Part four <span class="sec">/ who runs the systems</span></div>
+  <div class="dnum">2·4</div>
+  <div class="dtitle">The information systems function in a business</div>
+  <p class="dtx">End users run systems from a business standpoint — but managing the technology takes a dedicated information systems function. Who are they, and what do they provide?</p>
+  <div class="row wrap" style="margin-top:22px;gap:9px">
+    <span class="chip"><span class="d"></span>The IS department</span>
+    <span class="chip"><span class="d" style="background:var(--sky)"></span>The C-suite</span>
+    <span class="chip"><span class="d" style="background:var(--mint)"></span>IS services</span>
+  </div>
+</section>
+
+<!-- ===== SLIDE 50 · IS DEPARTMENT & C-SUITE ===== -->
+<section class="slide">
+  <div class="eyebrow">2·4 — The people <span class="sec">/ department &amp; leadership</span></div>
+  <h2 class="s-title">The information systems department</h2>
+  <div class="stitch"></div>
+  <div class="s-body"><div class="grid g2" style="gap:22px">
+    <div class="card"><div class="lab" style="color:var(--thread)">The specialists</div>
+      <ul class="bul" style="margin-top:8px">
+        <li><b>Programmers</b> — write the software instructions.</li>
+        <li><b>Systems analysts</b> — the principal liaison; translate business problems into information requirements.</li>
+        <li><b>IS managers</b> — lead teams of programmers and analysts.</li>
+        <li><b>End users</b> — representatives of other departments, increasingly central to system design.</li>
+      </ul></div>
+    <div class="card"><div class="lab" style="color:var(--sky)">The C-suite</div>
+      <ul class="bul" style="margin-top:8px">
+        <li><b>CIO</b> — oversees the firm's use of information technology.</li>
+        <li><b>CSO</b> — heads information systems security and policy.</li>
+        <li><b>CPO</b> — ensures compliance with data-privacy laws.</li>
+        <li><b>CKO</b> — runs the knowledge-management program.</li>
+        <li><b>CDO</b> — governs enterprise-wide data to maximize its value.</li>
+      </ul></div>
+  </div></div>
+</section>
+
+<!-- ===== SLIDE 51 · IS SERVICES & CAREER ===== -->
+<section class="slide">
+  <div class="eyebrow">2·4 &amp; 2·5 — Services &amp; careers <span class="sec">/ what IS delivers</span></div>
+  <h2 class="s-title">IS services — and how MIS helps your career</h2>
+  <div class="stitch"></div>
+  <div class="s-body"><div class="grid g2" style="gap:22px">
+    <div>
+      <div class="lab" style="color:var(--thread);margin-bottom:8px">Eight services the IS department provides</div>
+      <div class="row wrap" style="gap:6px">
+        <span class="chip" style="font-size:11px"><span class="d"></span>Computing</span>
+        <span class="chip" style="font-size:11px"><span class="d"></span>Telecommunications</span>
+        <span class="chip" style="font-size:11px"><span class="d"></span>Data management</span>
+        <span class="chip" style="font-size:11px"><span class="d"></span>Application software</span>
+        <span class="chip" style="font-size:11px"><span class="d"></span>IT management</span>
+        <span class="chip" style="font-size:11px"><span class="d"></span>IT standards</span>
+        <span class="chip" style="font-size:11px"><span class="d"></span>IT education</span>
+        <span class="chip" style="font-size:11px"><span class="d"></span>IT R&amp;D</span>
+      </div>
+      <p class="small muted" style="margin-top:12px">Increasingly, firms turn to external vendors and Internet-based services — and use the IS department to manage those providers.</p>
+    </div>
+    <div class="card accent"><h3><span class="ico">2·5</span>Career: sales support specialist</h3>
+      <p class="small">An entry-level role supporting a national sales organization. Day-to-day: administer the firm's <b class="hl">Salesforce.com</b> CRM, manage user setup and data, and prepare weekly/monthly KPI and commission reports.</p>
+      <p class="small muted" style="margin-top:9px"><b>Key skills:</b> strong <b class="hl">Excel</b>, data management, customer service, analytical and communication skills. Tip — review enterprise applications, CRM and data management before the interview.</p>
+    </div>
+  </div></div>
+</section>
+
+<!-- ===== SLIDE 52 · SOCIAL BUSINESS PROBLEM CASE ===== -->
+<section class="slide">
+  <div class="eyebrow">Business problem-solving case <span class="sec">/ the chapter's big question</span></div>
+  <h2 class="s-title sm">Should companies embrace social business?</h2>
+  <div class="stitch"></div>
+  <div class="s-body">
+    <p class="small muted" style="margin-bottom:11px">Internal social networks can cut email overload and "app fatigue" — but success depends on culture and process, not just technology. Adoption requires a "pull" approach and real behavioral change.</p>
+    <div class="grid g2" style="gap:16px">
+      <div class="card"><div class="lab" style="color:var(--mint)">Where it worked</div>
+        <p class="small"><b>ModCloth</b> rolled Yammer to 250+ employees across four offices; its UX team saved two weeks when a survey was already shared. <b>Esquel</b> (Hong Kong textiles) used Yammer's translation across languages, turning worker complaints into fixes — saving roughly <b class="hl">$2M/year</b>.</p></div>
+      <div class="card"><div class="lab" style="color:var(--rust)">Where it struggled</div>
+        <p class="small"><b>BASF</b> banned some project teams from using social tools to push email adoption. <b>NASA's</b> Goddard center abandoned a custom network, <i>Spacebook</i>, because no one knew how its tools would help them do their jobs — it ignored the organization's culture and politics.</p></div>
+    </div>
+    <p class="small muted" style="margin-top:12px"><b>The lesson:</b> identify how social initiatives will improve real work first; leadership and behavioral change matter more than the platform.</p>
+  </div>
+</section>
+
+<!-- ===== SLIDE 53 · TOOL 10 QUIZ ===== -->
+<section class="slide">
+  <div class="eyebrow">Whole chapter — Live tool 10 <span class="sec">/ knowledge check</span></div>
+  <h2 class="s-title sm">Chapter 2 knowledge check</h2>
+  <div class="console" style="margin-top:12px">
+    <span class="console-tag"><span class="dot"></span>Live tool</span>
+    <span class="console-hint">Answer for instant feedback — 10 questions</span>
+    <div class="quiz" id="quiz">
+      <div id="quiz-card">
+        <div class="q-prog"><span id="q-count">Question 1 / 10</span><div class="q-bar"><i id="q-fill"></i></div><span id="q-scoretrack">Score 0</span></div>
+        <div class="q-text" id="q-text">—</div>
+        <div class="q-opts" id="q-opts"></div>
+        <div class="q-fb" id="q-fb"></div>
+        <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" id="q-next" disabled>Next question ›</button></div>
+      </div>
+      <div id="quiz-result" style="display:none">
+        <div class="q-score">
+          <div class="big" id="q-final">0/10</div>
+          <div class="rt" id="q-rating">—</div>
+          <div class="ds" id="q-desc">—</div>
+          <button class="btn" id="q-restart">↻ Try again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 54 · SUMMARY / CLOSING ===== -->
+<section class="slide ticks">
+  <div class="eyebrow">Review <span class="sec">/ pulling it together</span></div>
+  <h2 class="s-title">Chapter 2 in one screen</h2>
+  <div class="stitch"></div>
+  <div class="s-body"><div class="grid g4" style="gap:12px">
+    <div class="card pad-sm"><div class="lab" style="color:var(--thread)">2·1 Business features</div><p class="small">A business is a formal organization with four functions, hierarchical levels, business processes, and an environment it must monitor.</p></div>
+    <div class="card pad-sm"><div class="lab" style="color:var(--sky)">2·2 Systems &amp; enterprise</div><p class="small">TPS, MIS, DSS and ESS serve each level; enterprise apps (ERP, SCM, CRM, KMS) integrate across functions.</p></div>
+    <div class="card pad-sm"><div class="lab" style="color:var(--mint)">2·3 Collaboration &amp; KM</div><p class="small">Collaboration and social business lift innovation, quality and performance; KMS manage structured, semistructured and tacit knowledge.</p></div>
+    <div class="card pad-sm"><div class="lab" style="color:var(--violet)">2·4 The IS function</div><p class="small">The IS department — programmers, analysts, managers, led by a CIO — maintains the firm's IT infrastructure.</p></div>
+  </div>
+  <p class="lead" style="margin-top:18px;text-align:center">Information systems aren't a side function — they're how a modern firm runs, links, decides and competes.</p>
+  <p class="dim small" style="text-align:center;margin-top:8px">IS 340 · Essentials of MIS, 14th Edition — Chapter 2. Thank you.</p>
+  </div>
+</section>
+
+  </div><!-- /#deck -->
+
+  <!-- global footer (lives at deck level) -->
+  <div class="s-foot" id="s-foot">
+    <div class="brand"><b>IS 340 · MANAGEMENT INFORMATION SYSTEMS</b><span>— Chapter 2</span></div>
+    <div class="counter"><b id="cur">1</b> / <span id="tot">54</span></div>
+  </div>
+  <div class="seam"><div class="seam-fill" id="seam"></div></div>
+  <div class="nav">
+    <button id="prev" aria-label="Previous slide">‹</button>
+    <button id="next" aria-label="Next slide">›</button>
+  </div>
+</div><!-- /#stage -->
+
+<script>
+/* ============================================================
+   DECK ENGINE + 10 LIVE TOOLS  (no source shown on screen)
+   ============================================================ */
+var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+var cur = 0;
+var C = { thread:'#E0A53D', thread2:'#F2C36B', sky:'#5C9CE0', mint:'#4FBF93',
+          rust:'#E07856', haze:'#97A6C9', hazeDim:'#6E7DA3', violet:'#9B86E0',
+          line:'rgba(173,194,235,.16)', lineS:'rgba(173,194,235,.30)', chalk:'#EEF2FA' };
+
+function $(id){ return document.getElementById(id); }
+function fmtMoney(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+function fmtK(n){ if(Math.abs(n)>=1e6) return '$'+(n/1e6).toFixed(2)+'M'; if(Math.abs(n)>=1e3) return '$'+(n/1e3).toFixed(1)+'k'; return '$'+Math.round(n); }
+function fitCanvas(cv){
+  var dpr = window.devicePixelRatio||1;
+  var w = cv.clientWidth || (cv.parentElement?cv.parentElement.clientWidth:300);
+  var h = parseInt(cv.getAttribute('height'),10) || 120;
+  cv.width = Math.max(1,Math.round(w*dpr)); cv.height = Math.round(h*dpr);
+  var ctx = cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
+  return { ctx:ctx, w:w, h:h };
+}
+
+/* ---------------- navigation ---------------- */
+function go(n){
+  n = Math.max(0, Math.min(slides.length-1, n));
+  for(var i=0;i<slides.length;i++){ slides[i].classList.toggle('active', i===n); }
+  cur = n;
+  if($('cur')) $('cur').textContent = n+1;
+  if($('tot')) $('tot').textContent = slides.length;
+  if($('seam')) $('seam').style.width = (slides.length>1 ? (n/(slides.length-1)*100) : 0) + '%';
+  if($('prev')) $('prev').disabled = (n===0);
+  if($('next')) $('next').disabled = (n===slides.length-1);
+  redrawActive(n);
+}
+function redrawActive(n){
+  var s = slides[n]; if(!s) return;
+  if(s.querySelector('#voy-canvas') && window.__voyDraw) window.__voyDraw();
+  if(s.querySelector('#dash-bar') && window.__dashDraw) window.__dashDraw();
+}
+function scaleDeck(){
+  var s = Math.min(window.innerWidth/1280, window.innerHeight/720);
+  var d = $('deck'); if(d) d.style.transform = 'scale('+s+')';
+}
+function deckInit(){
+  scaleDeck();
+  window.addEventListener('resize', function(){ scaleDeck(); redrawActive(cur); });
+  if($('prev')) $('prev').addEventListener('click', function(){ go(cur-1); });
+  if($('next')) $('next').addEventListener('click', function(){ go(cur+1); });
+  document.addEventListener('keydown', function(e){
+    var t = e.target.tagName;
+    if(t==='INPUT'||t==='TEXTAREA'||e.target.isContentEditable) return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){ e.preventDefault(); go(cur+1); }
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); go(cur-1); }
+    else if(e.key==='Home'){ e.preventDefault(); go(0); }
+    else if(e.key==='End'){ e.preventDefault(); go(slides.length-1); }
+  });
+  var sx=0, sy=0;
+  var stage = $('stage');
+  if(stage){
+    stage.addEventListener('touchstart', function(e){ sx=e.changedTouches[0].clientX; sy=e.changedTouches[0].clientY; }, {passive:true});
+    stage.addEventListener('touchend', function(e){
+      var dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+      if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)){ go(dx<0 ? cur+1 : cur-1); }
+    }, {passive:true});
+  }
+  go(0);
+}
+
+/* ============================================================
+   TOOL 01 — ORDER FULFILLMENT SIMULATOR
+   ============================================================ */
+function setupOFP(){
+  var steps = [
+    {n:'Generate order', fn:'Sales', what:'A customer order is created in the sales system.', info:'Customer, items, quantities'},
+    {n:'Submit order', fn:'Sales', what:'The order is submitted, kicking off fulfillment.', info:'Order ID + line items → Accounting'},
+    {n:'Check credit', fn:'Accounting', what:'Accounting checks the customer\u2019s credit standing.', info:'Credit record + order total'},
+    {n:'Approve credit', fn:'Accounting', what:'Credit is approved (or declined) for the order.', info:'Credit decision → Manufacturing'},
+    {n:'Assemble product', fn:'Manufacturing', what:'Manufacturing picks and assembles the product.', info:'Pick list + inventory levels'},
+    {n:'Ship product', fn:'Manufacturing', what:'The finished product is shipped to the customer.', info:'Shipment + tracking → Accounting'},
+    {n:'Generate invoice', fn:'Accounting', what:'Accounting issues the invoice and records the sale.', info:'Invoice + amount due → ledger'}
+  ];
+  var nodes = Array.prototype.slice.call(document.querySelectorAll('#ofp-track .ofp-node'));
+  var prog = $('ofp-prog'), status = $('ofp-status');
+  var sname = $('ofp-stepname'), swhat = $('ofp-what'), sinfo = $('ofp-info');
+  if(!nodes.length) return;
+  var step = 0, timer = null;
+  function render(){
+    nodes.forEach(function(nd,i){
+      nd.classList.toggle('done', i < step-1 || (i===step-1 && step===steps.length+0 && false));
+      nd.classList.remove('cur','done');
+      if(i < step-1) nd.classList.add('done');
+      if(i === step-1) nd.classList.add('cur');
+      if(step===steps.length && i===steps.length-1) { nd.classList.remove('cur'); nd.classList.add('done'); }
+    });
+    var pct = step<=0 ? 0 : ((step-1)/(steps.length-1))*100;
+    if(step>=steps.length) pct = 100;
+    prog.style.width = pct + '%';
+    if(step===0){
+      status.textContent = 'Step 0 of '+steps.length+' — press Advance to begin';
+      sname.textContent = 'The process'; swhat.textContent = 'Each step hands the order to the next function. Start the simulation to see what happens at each stage.';
+      sinfo.textContent = '\u2014 waiting to begin \u2014';
+    } else {
+      var s = steps[step-1];
+      status.textContent = 'Step '+step+' of '+steps.length+' \u00b7 '+s.fn;
+      sname.textContent = s.n + '  ('+s.fn+')';
+      swhat.textContent = s.what;
+      sinfo.textContent = s.info;
+    }
+  }
+  function adv(){ if(step<steps.length){ step++; render(); } if(step>=steps.length){ stop(); } }
+  function stop(){ if(timer){ clearInterval(timer); timer=null; $('ofp-play').textContent='\u25b6 Play'; } }
+  $('ofp-adv').addEventListener('click', function(){ if(step>=steps.length){ step=0; render(); } else adv(); });
+  $('ofp-play').addEventListener('click', function(){
+    if(timer){ stop(); return; }
+    if(step>=steps.length){ step=0; render(); }
+    $('ofp-play').textContent='\u275a\u275a Pause';
+    timer = setInterval(adv, 1100);
+  });
+  $('ofp-reset').addEventListener('click', function(){ stop(); step=0; render(); });
+  render();
+}
+
+/* ============================================================
+   TOOL 02 — PAYROLL TPS
+   ============================================================ */
+function setupPayroll(){
+  if(!$('pr-run')) return;
+  var master = {}; var order = [];
+  function money(n){ return '$'+n.toFixed(2); }
+  function run(){
+    var name = ($('pr-name').value||'Employee').trim();
+    var id = ($('pr-id').value||'00000').trim();
+    var rate = parseFloat($('pr-rate').value)||0;
+    var hours = parseFloat($('pr-hours').value)||0;
+    var ot = $('pr-ot').checked;
+    var reg = ot ? Math.min(hours,40) : hours;
+    var oth = ot ? Math.max(0,hours-40) : 0;
+    var gross = reg*rate + oth*rate*1.5;
+    var fed = gross*0.12, fica = gross*0.062, medi = gross*0.0145, state = gross*0.05;
+    var net = gross - fed - fica - medi - state;
+    $('pr-gross').textContent = money(gross);
+    $('pr-fed').textContent = '-'+money(fed);
+    $('pr-fica').textContent = '-'+money(fica);
+    $('pr-medi').textContent = '-'+money(medi);
+    $('pr-state').textContent = '-'+money(state);
+    $('pr-net').textContent = money(net);
+    if(!master[id]){ master[id] = {name:name, ytd:0}; order.push(id); }
+    master[id].name = name;
+    master[id].lastGross = gross; master[id].lastNet = net;
+    master[id].ytd += net;
+    var taxes = fed+fica+medi+state;
+    $('pr-gl').textContent = 'Posted '+money(gross)+' to payroll expense';
+    $('pr-gov').textContent = 'Remitted '+money(taxes)+' in taxes';
+    renderMaster();
+  }
+  function renderMaster(){
+    var tb = $('pr-master');
+    if(!order.length){ tb.innerHTML = '<tr><td colspan="4" style="color:var(--haze-dim);text-align:center;padding:14px 0">No transactions yet</td></tr>'; return; }
+    var rows = order.map(function(id){
+      var m = master[id];
+      return '<tr><td>'+m.name+'</td><td>'+money(m.lastGross)+'</td><td>'+money(m.lastNet)+'</td><td>'+money(m.ytd)+'</td></tr>';
+    }).join('');
+    tb.innerHTML = rows;
+  }
+  $('pr-run').addEventListener('click', run);
+  $('pr-reset').addEventListener('click', function(){
+    master = {}; order = [];
+    ['pr-gross','pr-fed','pr-fica','pr-medi','pr-state','pr-net'].forEach(function(k){ $(k).textContent='\u2014'; });
+    $('pr-gl').textContent='awaiting run'; $('pr-gov').textContent='awaiting run';
+    renderMaster();
+  });
+}
+
+/* ============================================================
+   TOOL 03 — MIS SALES REPORT
+   ============================================================ */
+function setupMIS(){
+  var body = $('mis-body'); if(!body) return;
+  var base = [
+    {type:'prod', label:'Carpet Cleaner', code:'4469'},
+    {type:'reg', label:'Northeast', code:'1', a:4066700, p:4800000},
+    {type:'reg', label:'South', code:'2', a:3778112, p:3750000},
+    {type:'reg', label:'Midwest', code:'3', a:4867001, p:4600000},
+    {type:'reg', label:'West', code:'4', a:4003440, p:4400000},
+    {type:'tot', label:'Total Carpet Cleaner', prod:0},
+    {type:'prod', label:'Room Freshener', code:'5552'},
+    {type:'reg', label:'Northeast', code:'1', a:3676700, p:3900000},
+    {type:'reg', label:'South', code:'2', a:5608112, p:4700000},
+    {type:'reg', label:'Midwest', code:'3', a:4711001, p:4200000},
+    {type:'reg', label:'West', code:'4', a:4563440, p:4900000},
+    {type:'tot', label:'Total Room Freshener', prod:6}
+  ];
+  var data = JSON.parse(JSON.stringify(base));
+  function nf(n){ return Math.round(n).toLocaleString('en-US'); }
+  function ratioHTML(a,p){
+    var r = p? a/p : 0; var cls = r>=1 ? 'up':'dn';
+    return '<span class="ratio '+cls+'">'+r.toFixed(2)+'</span>';
+  }
+  function render(){
+    var html = '';
+    data.forEach(function(row,idx){
+      if(row.type==='prod'){
+        html += '<tr class="prodrow"><td>'+row.code+'</td><td>'+row.label+'</td><td></td><td></td><td></td></tr>';
+      } else if(row.type==='reg'){
+        html += '<tr><td>'+row.code+'</td><td>'+row.label+'</td>'
+          + '<td><input class="fld mis-in" data-i="'+idx+'" data-f="a" value="'+nf(row.a)+'" style="width:104px;text-align:right;padding:4px 7px;font-family:var(--mono);font-size:11.5px"></td>'
+          + '<td><input class="fld mis-in" data-i="'+idx+'" data-f="p" value="'+nf(row.p)+'" style="width:104px;text-align:right;padding:4px 7px;font-family:var(--mono);font-size:11.5px"></td>'
+          + '<td id="mr'+idx+'">'+ratioHTML(row.a,row.p)+'</td></tr>';
+      } else if(row.type==='tot'){
+        html += '<tr class="tot"><td></td><td>'+row.label+'</td><td id="mta'+idx+'"></td><td id="mtp'+idx+'"></td><td id="mtr'+idx+'"></td></tr>';
+      }
+    });
+    body.innerHTML = html;
+    Array.prototype.slice.call(document.querySelectorAll('.mis-in')).forEach(function(inp){
+      inp.addEventListener('input', function(){
+        var i = +inp.getAttribute('data-i'), f = inp.getAttribute('data-f');
+        var v = parseFloat((inp.value||'').replace(/[^0-9.]/g,''))||0;
+        data[i][f] = v;
+        $('mr'+i).innerHTML = ratioHTML(data[i].a, data[i].p);
+        recompute();
+      });
+    });
+    recompute();
+  }
+  function totalFor(startIdx){
+    var a=0,p=0;
+    for(var k=startIdx+1;k<startIdx+5;k++){ a+=data[k].a; p+=data[k].p; }
+    return {a:a,p:p};
+  }
+  function recompute(){
+    var prods = [0,6];
+    var caption = [];
+    prods.forEach(function(ps){
+      var totIdx = ps+5;
+      var t = totalFor(ps);
+      $('mta'+totIdx).textContent = nf(t.a);
+      $('mtp'+totIdx).textContent = nf(t.p);
+      $('mtr'+totIdx).innerHTML = ratioHTML(t.a,t.p);
+      caption.push(data[ps].label+' '+(t.p? (t.a/t.p).toFixed(2):'0')+' of plan');
+    });
+    $('mis-summary').textContent = caption.join('  \u00b7  ') + '  \u2014 edit any blue value to recompute totals and ratios.';
+  }
+  $('mis-reset').addEventListener('click', function(){ data = JSON.parse(JSON.stringify(base)); render(); });
+  render();
+}
+</script>
+
+<script>
+/* ============================================================
+   TOOL 04 — VOYAGE-ESTIMATING DSS
+   ============================================================ */
+function setupVoyage(){
+  var cv = $('voy-canvas'); if(!cv) return;
+  var DAY_RATE = 8500, PORT = 45000, BASE_BURN = 20, BASE_SPEED = 14;
+  function ids(){ return { speed:+$('voy-speed').value, dist:+$('voy-dist').value, rate:+$('voy-rate').value, qty:+$('voy-qty').value, fuel:+$('voy-fuel').value }; }
+  function calc(speed, v){
+    var days = v.dist/(speed*24);
+    var burnPerDay = BASE_BURN*Math.pow(speed/BASE_SPEED,3);
+    var fuelTons = burnPerDay*days;
+    var fuelCost = fuelTons*v.fuel;
+    var timeCost = days*DAY_RATE;
+    var revenue = v.rate*v.qty;
+    var cost = fuelCost+timeCost+PORT;
+    return { days:days, revenue:revenue, cost:cost, profit:revenue-cost };
+  }
+  function draw(){
+    var v = ids();
+    var f = fitCanvas(cv); var ctx=f.ctx, W=f.w, H=f.h;
+    ctx.clearRect(0,0,W,H);
+    var padL=44, padR=12, padT=12, padB=24;
+    var sMin=8, sMax=24;
+    var pts=[]; var minP=Infinity,maxP=-Infinity;
+    for(var s=sMin;s<=sMax;s++){ var p=calc(s,v).profit; pts.push({s:s,p:p}); if(p<minP)minP=p; if(p>maxP)maxP=p; }
+    if(minP===maxP){ maxP=minP+1; }
+    var range=maxP-minP; minP-=range*0.12; maxP+=range*0.12;
+    function X(s){ return padL+((s-sMin)/(sMax-sMin))*(W-padL-padR); }
+    function Y(p){ return padT+(1-(p-minP)/(maxP-minP))*(H-padT-padB); }
+    // zero line
+    if(minP<0 && maxP>0){ ctx.strokeStyle='rgba(173,194,235,.22)'; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(padL,Y(0)); ctx.lineTo(W-padR,Y(0)); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle=C.hazeDim; ctx.font='9px ui-monospace,monospace'; ctx.fillText('0',6,Y(0)+3); }
+    // axes ticks
+    ctx.fillStyle=C.hazeDim; ctx.font='9px ui-monospace,monospace'; ctx.textAlign='center';
+    [8,12,16,20,24].forEach(function(s){ ctx.fillText(s+'kn',X(s),H-8); });
+    ctx.textAlign='left';
+    // profit curve
+    ctx.strokeStyle=C.sky; ctx.lineWidth=2; ctx.beginPath();
+    pts.forEach(function(pt,i){ var x=X(pt.s),y=Y(pt.p); if(i===0)ctx.moveTo(x,y); else ctx.lineTo(x,y); });
+    ctx.stroke();
+    // optimal marker
+    var opt = pts.reduce(function(a,b){ return b.p>a.p?b:a; });
+    ctx.fillStyle=C.mint; ctx.beginPath(); ctx.arc(X(opt.s),Y(opt.p),4.5,0,7); ctx.fill();
+    // current marker
+    var curP = calc(v.speed,v).profit;
+    ctx.fillStyle=C.thread; ctx.beginPath(); ctx.arc(X(v.speed),Y(curP),5,0,7); ctx.fill();
+    ctx.strokeStyle=C.thread; ctx.lineWidth=1; ctx.setLineDash([3,3]); ctx.beginPath(); ctx.moveTo(X(v.speed),Y(curP)); ctx.lineTo(X(v.speed),H-padB); ctx.stroke(); ctx.setLineDash([]);
+  }
+  function update(){
+    var v = ids();
+    $('voy-speed-v').textContent = v.speed;
+    $('voy-dist-v').textContent = v.dist.toLocaleString('en-US');
+    $('voy-rate-v').textContent = v.rate;
+    $('voy-qty-v').textContent = v.qty.toLocaleString('en-US');
+    $('voy-fuel-v').textContent = v.fuel;
+    var r = calc(v.speed,v);
+    $('voy-days').textContent = r.days.toFixed(1);
+    $('voy-rev').textContent = fmtK(r.revenue);
+    $('voy-cost').textContent = fmtK(r.cost);
+    var pe = $('voy-profit'); pe.textContent = fmtK(r.profit);
+    pe.className = 'v ' + (r.profit>=0?'hl-mint':'hl-rust');
+    draw();
+  }
+  ['voy-speed','voy-dist','voy-rate','voy-qty','voy-fuel'].forEach(function(k){ $(k).addEventListener('input', function(){ $('voy-opt-note').textContent='model curve'; update(); }); });
+  $('voy-opt').addEventListener('click', function(){
+    var v = ids(); var best=8, bestP=-Infinity;
+    for(var s=8;s<=24;s++){ var p=calc(s,v).profit; if(p>bestP){ bestP=p; best=s; } }
+    $('voy-speed').value = best; $('voy-opt-note').textContent='optimal \u2248 '+best+' kn';
+    update();
+  });
+  window.__voyDraw = draw;
+  update();
+}
+
+/* ============================================================
+   TOOL 05 — EXECUTIVE DASHBOARD / ESS
+   ============================================================ */
+function setupDashboard(){
+  if(!$('dash-bar')) return;
+  var R = {
+    na:{ rev:[42,46,48,53], roi:[18,19,21,24], ot:[95,96,95,97], cs:[4.4,4.5,4.5,4.6], sf:[88,90,91,93] },
+    eu:{ rev:[28,30,31,35], roi:[14,15,15,17], ot:[93,94,94,95], cs:[4.2,4.3,4.3,4.4], sf:[85,87,88,90] },
+    apac:{ rev:[18,21,24,29], roi:[11,13,15,19], ot:[90,92,93,95], cs:[4.0,4.2,4.3,4.5], sf:[82,85,88,91] }
+  };
+  var q=0, reg='all';
+  function avg(a){ return a.reduce(function(x,y){return x+y;},0)/a.length; }
+  function metric(field, qi){
+    if(reg!=='all') return R[reg][field][qi];
+    if(field==='rev') return R.na.rev[qi]+R.eu.rev[qi]+R.apac.rev[qi];
+    return (R.na[field][qi]+R.eu[field][qi]+R.apac[field][qi])/3;
+  }
+  function setDelta(el, cur, prev, suffix, money){
+    if(prev==null){ el.textContent='\u2014'; el.className='delta'; return; }
+    var d = cur-prev; var up = d>=0;
+    el.textContent = (up?'\u25b2 ':'\u25bc ') + (money?('$'+Math.abs(d).toFixed(0)+'M'):(Math.abs(d).toFixed(suffix===''?0:1)+suffix));
+    el.className = 'delta ' + (up?'up':'down');
+  }
+  function drawBars(){
+    var f = fitCanvas($('dash-bar')); var ctx=f.ctx,W=f.w,H=f.h;
+    ctx.clearRect(0,0,W,H);
+    var items=[{k:'N.Am',v:R.na.rev[q],c:C.sky},{k:'Europe',v:R.eu.rev[q],c:C.thread},{k:'APAC',v:R.apac.rev[q],c:C.mint}];
+    var max=Math.max.apply(null,items.map(function(i){return i.v;}))*1.18;
+    var padB=20, padT=8, bw=44, gap=(W-items.length*bw)/(items.length+1);
+    items.forEach(function(it,i){
+      var x=gap+(bw+gap)*i; var h=(it.v/max)*(H-padB-padT); var y=H-padB-h;
+      var on = (reg==='all') || (reg==='na'&&i===0)||(reg==='eu'&&i===1)||(reg==='apac'&&i===2);
+      ctx.globalAlpha = on?1:0.32; ctx.fillStyle=it.c;
+      roundRect(ctx,x,y,bw,h,5); ctx.fill(); ctx.globalAlpha=1;
+      ctx.fillStyle=C.chalk; ctx.font='10px ui-monospace,monospace'; ctx.textAlign='center';
+      ctx.fillText('$'+it.v+'M', x+bw/2, y-4);
+      ctx.fillStyle=C.haze; ctx.font='9.5px var(--sans)'; ctx.fillText(it.k, x+bw/2, H-7);
+    });
+    ctx.textAlign='left';
+  }
+  function drawLine(){
+    var f = fitCanvas($('dash-line')); var ctx=f.ctx,W=f.w,H=f.h;
+    ctx.clearRect(0,0,W,H);
+    var end = metric('rev',q);
+    var mult=[0.78,0.84,0.89,0.93,0.97,1.0];
+    var pts = mult.map(function(m){ return end*m; });
+    var max=Math.max.apply(null,pts)*1.15, min=Math.min.apply(null,pts)*0.85;
+    var padL=8,padR=8,padB=18,padT=10;
+    function X(i){ return padL+(i/(pts.length-1))*(W-padL-padR); }
+    function Y(v){ return padT+(1-(v-min)/(max-min))*(H-padT-padB); }
+    // area
+    var grad=ctx.createLinearGradient(0,padT,0,H-padB);
+    grad.addColorStop(0,'rgba(92,156,224,.35)'); grad.addColorStop(1,'rgba(92,156,224,0)');
+    ctx.beginPath(); ctx.moveTo(X(0),Y(pts[0]));
+    pts.forEach(function(v,i){ ctx.lineTo(X(i),Y(v)); });
+    ctx.lineTo(X(pts.length-1),H-padB); ctx.lineTo(X(0),H-padB); ctx.closePath(); ctx.fillStyle=grad; ctx.fill();
+    // line
+    ctx.beginPath(); ctx.strokeStyle=C.sky; ctx.lineWidth=2;
+    pts.forEach(function(v,i){ var x=X(i),y=Y(v); if(i===0)ctx.moveTo(x,y); else ctx.lineTo(x,y); });
+    ctx.stroke();
+    pts.forEach(function(v,i){ ctx.fillStyle = i===pts.length-1?C.thread:C.sky; ctx.beginPath(); ctx.arc(X(i),Y(v),i===pts.length-1?4:2.5,0,7); ctx.fill(); });
+    ctx.fillStyle=C.hazeDim; ctx.font='9px var(--sans)'; ctx.textAlign='center';
+    ctx.fillText('6 periods ago',X(0)+20,H-6); ctx.fillText('now',X(pts.length-1)-6,H-6); ctx.textAlign='left';
+  }
+  function render(){
+    var rev=metric('rev',q), roi=metric('roi',q), ot=metric('ot',q), cs=metric('cs',q), sf=metric('sf',q);
+    $('dash-rev').textContent='$'+rev.toFixed(0)+'M';
+    $('dash-roi').textContent=roi.toFixed(0)+'%';
+    $('dash-ontime').textContent=ot.toFixed(1)+'%';
+    $('dash-csat').textContent=cs.toFixed(1)+'/5';
+    $('dash-safety').textContent=sf.toFixed(0);
+    var pq = q>0?q-1:null;
+    setDelta($('dash-rev-d'), rev, pq!=null?metric('rev',pq):null, '', true);
+    setDelta($('dash-roi-d'), roi, pq!=null?metric('roi',pq):null, 'pt', false);
+    setDelta($('dash-ontime-d'), ot, pq!=null?metric('ot',pq):null, 'pt', false);
+    setDelta($('dash-csat-d'), cs, pq!=null?metric('cs',pq):null, '', false);
+    setDelta($('dash-safety-d'), sf, pq!=null?metric('sf',pq):null, 'pt', false);
+    drawBars(); drawLine();
+  }
+  function bindSeg(wrap, attr, fn){
+    Array.prototype.slice.call(wrap.querySelectorAll('button')).forEach(function(b){
+      b.addEventListener('click', function(){
+        Array.prototype.slice.call(wrap.querySelectorAll('button')).forEach(function(x){x.classList.remove('on');});
+        b.classList.add('on'); fn(b.getAttribute(attr)); render();
+      });
+    });
+  }
+  bindSeg($('dash-q'),'data-q',function(v){ q=+v; });
+  bindSeg($('dash-r'),'data-r',function(v){ reg=v; });
+  window.__dashDraw = function(){ drawBars(); drawLine(); };
+  render();
+}
+function roundRect(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+
+/* ============================================================
+   TOOL 06 — MANAGEMENT LEVELS & SYSTEMS
+   ============================================================ */
+function setupPyramid(){
+  var pyr = $('pyr'); if(!pyr) return;
+  var info = {
+    senior:{ role:'Senior management', col:C.violet,
+      needs:'Makes strategic, long-range decisions \u2014 overall direction, new markets and products, large investments. Needs highly summarized internal results plus external trends (the economy, competitors, regulation).',
+      system:'Executive Support Systems (ESS) \u2014 KPIs and digital dashboards.' },
+    middle:{ role:'Middle management, scientists & knowledge workers', col:C.sky,
+      needs:'Monitors and controls; makes decisions about specific functional results. Knowledge workers (engineers, analysts) design products and generate new knowledge for the firm.',
+      system:'Management Information Systems (MIS) & Decision-Support Systems (DSS).' },
+    operational:{ role:'Operational management & production/service/data workers', col:C.mint,
+      needs:'Runs the firm\u2019s daily activities and answers routine questions. Production, service and data workers process the business\u2019s core transactions.',
+      system:'Transaction Processing Systems (TPS).' }
+  };
+  Array.prototype.slice.call(pyr.querySelectorAll('.tier')).forEach(function(t){
+    t.addEventListener('click', function(){
+      Array.prototype.slice.call(pyr.querySelectorAll('.tier')).forEach(function(x){x.classList.remove('sel');});
+      t.classList.add('sel');
+      var d = info[t.getAttribute('data-level')];
+      $('pyr-title').textContent = 'Management level';
+      var role = $('pyr-role'); role.textContent = d.role; role.style.color = d.col;
+      $('pyr-needs').textContent = d.needs;
+      $('pyr-system').textContent = d.system;
+    });
+  });
+}
+
+/* ============================================================
+   TOOL 07 — ENTERPRISE APPLICATIONS EXPLORER
+   ============================================================ */
+function setupEnterprise(){
+  if(!$('er-erp')) return;
+  var bands = ['er-erp','er-scm','er-crm','er-kms'];
+  var info = {
+    erp:{ title:'Enterprise systems (ERP)', col:'hl',
+      desc:'Integrate manufacturing, finance, sales and HR into a single system with one shared data repository, so information no longer sits fragmented across many systems.',
+      ex:'<b>Order flow:</b> a customer order triggers the warehouse to pick and ship, the factory to replenish, and accounting to invoice \u2014 all from one record.',
+      bands:['er-erp'], nodes:[], fnFull:true },
+    scm:{ title:'Supply chain management (SCM)', col:'hl-sky',
+      desc:'Help manage relationships with suppliers, purchasing firms, distributors and logistics companies to share information about orders, production, inventory and delivery.',
+      ex:'<b>Replenishment:</b> falling inventory automatically signals a supplier to ship more \u2014 reducing stockouts and excess stock.',
+      bands:['er-scm'], nodes:['node-sup'], fnFull:false },
+    crm:{ title:'Customer relationship management (CRM)', col:'hl-mint',
+      desc:'Coordinate the business processes around the customer \u2014 sales, marketing and service \u2014 to identify, attract and retain the most profitable customers.',
+      ex:'<b>One view:</b> sales, support and marketing all see the same customer history, so service feels seamless.',
+      bands:['er-crm'], nodes:['node-cus'], fnFull:false },
+    kms:{ title:'Knowledge management systems (KMS)', col:'hl-vio',
+      desc:'Collect the firm\u2019s relevant knowledge and make it available wherever and whenever it is needed to improve business processes and decisions.',
+      ex:'<b>Reuse:</b> a proven engineering solution is captured once and found instantly by the next team that needs it.',
+      bands:['er-kms'], nodes:[], fnFull:true }
+  };
+  function select(app){
+    var d = info[app];
+    bands.forEach(function(id){ var el=$(id); el.style.opacity = d.bands.indexOf(id)>=0 ? '1' : '0.28'; el.setAttribute('stroke-width', d.bands.indexOf(id)>=0 ? '2.8' : '1.5'); });
+    ['node-sup','node-cus'].forEach(function(id){ var el=$(id); el.style.opacity = d.nodes.indexOf(id)>=0 ? '1':'0.4'; });
+    var fb=$('fn-boxes'); if(fb) fb.style.opacity = d.fnFull ? '1':'0.55';
+    var tt=$('ent-title'); tt.textContent=d.title; tt.className=d.col;
+    $('ent-desc').textContent=d.desc;
+    $('ent-ex').innerHTML=d.ex;
+    Array.prototype.slice.call(document.querySelectorAll('.entbtn')).forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-app')===app); });
+  }
+  Array.prototype.slice.call(document.querySelectorAll('.entbtn')).forEach(function(b){
+    b.addEventListener('click', function(){ select(b.getAttribute('data-app')); });
+  });
+  select('erp');
+}
+</script>
+
+<script>
+/* ============================================================
+   TOOL 08 — COLLABORATION ROI CALCULATOR
+   ============================================================ */
+function setupROI(){
+  if(!$('roi-team')) return;
+  function vals(){ return { team:+$('roi-team').value, salary:+$('roi-salary').value, hours:+$('roi-hours').value, gain:+$('roi-gain').value, cost:+$('roi-cost').value }; }
+  function update(){
+    var v = vals();
+    $('roi-team-v').textContent = v.team;
+    $('roi-salary-v').textContent = v.salary;
+    $('roi-hours-v').textContent = v.hours;
+    $('roi-gain-v').textContent = v.gain;
+    $('roi-cost-v').textContent = v.cost;
+    var hourly = (v.salary*1000)/2080;
+    var savedWeek = v.team * v.hours * (v.gain/100);
+    var savedYear = savedWeek * 52;
+    var valueYear = savedYear * hourly;
+    var toolCost = v.team * v.cost * 12;
+    var mult = toolCost>0 ? valueYear/toolCost : 0;
+    $('roi-hrs').textContent = Math.round(savedYear).toLocaleString('en-US')+' h';
+    $('roi-value').textContent = fmtK(valueYear);
+    $('roi-toolcost').textContent = fmtK(toolCost);
+    $('roi-mult').textContent = toolCost>0 ? (mult.toFixed(1)+'\u00d7') : '\u221e';
+    var tot = valueYear + toolCost;
+    var cp = tot>0 ? (toolCost/tot*100) : 0;
+    $('roi-bar-cost').style.width = cp+'%';
+    $('roi-bar-value').style.width = (100-cp)+'%';
+    var note = $('roi-note');
+    if(toolCost===0){ note.textContent = 'With free tools the return is effectively unlimited \u2014 value at no licensing cost.'; }
+    else if(mult>=4){ note.textContent = 'Above the textbook 4\u00d7 benchmark \u2014 a strong business case for collaboration tools.'; }
+    else { note.textContent = 'Below the textbook 4\u00d7 benchmark \u2014 raise the efficiency gain or lower per-seat cost to clear it.'; }
+  }
+  ['roi-team','roi-salary','roi-hours','roi-gain','roi-cost'].forEach(function(k){ $(k).addEventListener('input', update); });
+  update();
+}
+
+/* ============================================================
+   TOOL 09 — TIME / SPACE MATRIX CLASSIFIER
+   ============================================================ */
+function setupMatrix(){
+  var pool = $('tsm-pool'); if(!pool) return;
+  var cellName = { ss:'Same time \u00b7 same place', sd:'Same time \u00b7 different place', ds:'Different time \u00b7 same place', dd:'Different time \u00b7 different place' };
+  var sel = null;
+  var total = pool.querySelectorAll('.tile').length;
+  function placed(){ return document.querySelectorAll('#tsm-pool .tile.placed, .drop .tile.placed').length; }
+  function score(){ var n = document.querySelectorAll('.drop .tile').length; $('tsm-score').textContent = n+' / '+total; }
+  function fb(ok, msg){ var e=$('tsm-fb'); e.className='q-fb show '+(ok?'ok':'no'); e.innerHTML=msg; }
+  function clearSel(){ if(sel){ sel.classList.remove('sel'); sel=null; } }
+  function bindTile(t){
+    t.addEventListener('click', function(){
+      if(t.classList.contains('placed')) return;
+      if(sel===t){ clearSel(); return; }
+      clearSel(); sel=t; t.classList.add('sel');
+      fb(true, 'Selected <b>'+t.textContent+'</b> \u2014 now tap the quadrant where it belongs.');
+      $('tsm-fb').className='q-fb show ok';
+    });
+  }
+  Array.prototype.slice.call(pool.querySelectorAll('.tile')).forEach(bindTile);
+  Array.prototype.slice.call(document.querySelectorAll('.quad')).forEach(function(q){
+    q.addEventListener('mouseenter', function(){ if(sel) q.classList.add('hot'); });
+    q.addEventListener('mouseleave', function(){ q.classList.remove('hot'); });
+    q.addEventListener('click', function(){
+      if(!sel) { fb(false,'First tap a tool in the tray, then tap a quadrant.'); return; }
+      var want = sel.getAttribute('data-c'), got = q.getAttribute('data-cell');
+      if(want===got){
+        var drop = q.querySelector('.drop');
+        sel.classList.remove('sel'); sel.classList.add('placed');
+        drop.appendChild(sel);
+        q.classList.remove('hot');
+        fb(true, '<b>Correct.</b> '+sel.textContent+' belongs in \u201c'+cellName[got]+'\u201d.');
+        sel=null; score();
+        if(document.querySelectorAll('.drop .tile').length===total){ fb(true,'<b>All eight placed correctly \u2014 nicely done!</b> You\u2019ve mapped the collaboration toolkit onto the time/space matrix.'); }
+      } else {
+        sel.classList.add('wrong');
+        var bad = sel;
+        setTimeout(function(){ bad.classList.remove('wrong'); }, 360);
+        fb(false, 'Not quite \u2014 think about <b>when</b> (same/different time) and <b>where</b> (same/different place) people use '+sel.textContent+'.');
+      }
+    });
+  });
+  $('tsm-reset').addEventListener('click', function(){
+    clearSel();
+    Array.prototype.slice.call(document.querySelectorAll('.drop .tile')).forEach(function(t){ t.classList.remove('placed'); pool.appendChild(t); });
+    $('tsm-fb').className='q-fb'; score();
+  });
+  $('tsm-show').addEventListener('click', function(){
+    clearSel();
+    Array.prototype.slice.call(pool.querySelectorAll('.tile')).forEach(function(t){
+      var cell = t.getAttribute('data-c');
+      var drop = document.querySelector('.quad[data-cell="'+cell+'"] .drop');
+      t.classList.add('placed'); drop.appendChild(t);
+    });
+    fb(true,'<b>Answers revealed.</b> Same place + same time is face-to-face; different + different is email and wikis.');
+    score();
+  });
+  score();
+}
+
+/* ============================================================
+   TOOL 10 — CHAPTER 2 KNOWLEDGE CHECK QUIZ
+   ============================================================ */
+function setupQuiz(){
+  if(!$('q-text')) return;
+  var Q = [
+    { q:'A business organizes its work into four basic functions. Which list names them?',
+      o:['Sales, finance, IT and legal','Manufacturing/production, sales/marketing, finance/accounting, and human resources','Operations, strategy, marketing and research','Planning, organizing, leading and controlling'],
+      a:1, e:'Firms specialize work into these four functions, and specialized information systems serve each one.' },
+    { q:'Which system serves operational management by performing and recording the daily routine transactions a business runs on?',
+      o:['MIS','DSS','TPS','ESS'], a:2, e:'A Transaction Processing System (TPS) records routine transactions such as sales, payroll and shipping.' },
+    { q:'Management Information Systems (MIS) primarily serve\u2026',
+      o:['senior executives setting strategy','middle managers, with reports and summaries of operations','operational staff, by recording transactions','external customers placing orders'],
+      a:1, e:'MIS summarize and report on basic operations, usually on a schedule, for middle management.' },
+    { q:'A voyage-estimating system that helps a shipper bid on contracts is an example of a\u2026',
+      o:['TPS','ESS','DSS','KMS'], a:2, e:'Decision-Support Systems use models and combined data to support non-routine, changing decisions.' },
+    { q:'Which enterprise application integrates manufacturing, finance, sales and HR into a single system with one data repository?',
+      o:['Supply chain management (SCM)','Customer relationship management (CRM)','Enterprise systems (ERP)','Knowledge management (KMS)'],
+      a:2, e:'Enterprise (ERP) systems unify the firm\u2019s core processes around a single shared data store.' },
+    { q:'Coordinating suppliers, purchasing firms, distributors and logistics companies is the job of\u2026',
+      o:['CRM','SCM','ESS','KMS'], a:1, e:'Supply chain management systems manage the flow of information and goods among supply-chain partners.' },
+    { q:'An internal company website accessible only to employees is best described as a(n)\u2026',
+      o:['extranet','intranet','e-commerce site','digital dashboard'], a:1, e:'Intranets are internal; extranets extend access to authorized vendors and suppliers.' },
+    { q:'Collaboration is best defined as\u2026',
+      o:['using social media for marketing','working with others to achieve shared, explicit goals','any communication between employees','outsourcing work to outside vendors'],
+      a:1, e:'Collaboration centers on accomplishing a shared task or mission \u2014 short- or long-term, small or large.' },
+    { q:'In the time/space matrix, email and wikis fall into which quadrant?',
+      o:['Same time / same place','Same time / different place','Different time / different place','Different time / same place'],
+      a:2, e:'Email and wikis are asynchronous and remote \u2014 different time, different place (communication & coordination).' },
+    { q:'The senior manager who oversees the firm\u2019s overall use of information technology is the\u2026',
+      o:['Chief Financial Officer (CFO)','Chief Information Officer (CIO)','Chief Knowledge Officer (CKO)','Chief Privacy Officer (CPO)'],
+      a:1, e:'The CIO leads the information systems function; the CKO handles knowledge and the CPO handles data privacy.' }
+  ];
+  var idx=0, score=0, answered=false;
+  function render(){
+    answered=false;
+    $('quiz-card').style.display=''; $('quiz-result').style.display='none';
+    $('q-count').textContent='Question '+(idx+1)+' / '+Q.length;
+    $('q-fill').style.width=((idx)/Q.length*100)+'%';
+    $('q-scoretrack').textContent='Score '+score;
+    $('q-text').textContent=Q[idx].q;
+    var letters=['A','B','C','D'];
+    var html = Q[idx].o.map(function(opt,i){
+      return '<button class="opt" data-i="'+i+'"><span class="ltr">'+letters[i]+'</span><span>'+opt+'</span></button>';
+    }).join('');
+    $('q-opts').innerHTML=html;
+    $('q-fb').className='q-fb'; $('q-fb').innerHTML='';
+    $('q-next').disabled=true;
+    $('q-next').textContent = idx===Q.length-1 ? 'See results \u203a' : 'Next question \u203a';
+    Array.prototype.slice.call($('q-opts').querySelectorAll('.opt')).forEach(function(b){
+      b.addEventListener('click', function(){ choose(+b.getAttribute('data-i'), b); });
+    });
+  }
+  function choose(i, btn){
+    if(answered) return; answered=true;
+    var correct = Q[idx].a;
+    var opts = Array.prototype.slice.call($('q-opts').querySelectorAll('.opt'));
+    opts.forEach(function(b){ b.disabled=true; });
+    if(i===correct){ btn.classList.add('correct'); score++; $('q-fb').className='q-fb show ok'; $('q-fb').innerHTML='<b>Correct.</b> '+Q[idx].e; }
+    else { btn.classList.add('wrong'); opts[correct].classList.add('correct'); $('q-fb').className='q-fb show no'; $('q-fb').innerHTML='<b>Not quite.</b> '+Q[idx].e; }
+    $('q-scoretrack').textContent='Score '+score;
+    $('q-next').disabled=false;
+  }
+  function finish(){
+    $('quiz-card').style.display='none'; $('quiz-result').style.display='';
+    $('q-final').textContent=score+'/'+Q.length;
+    var pct=score/Q.length;
+    var rt, ds;
+    if(pct===1){ rt='Perfect score!'; ds='You\u2019ve mastered Chapter 2 \u2014 systems, the enterprise, and collaboration.'; }
+    else if(pct>=0.8){ rt='Excellent work'; ds='A strong grasp of how systems serve the firm. Review the few you missed.'; }
+    else if(pct>=0.6){ rt='Good progress'; ds='Solid foundation \u2014 revisit the system types and enterprise applications.'; }
+    else if(pct>=0.4){ rt='Getting there'; ds='Worth another pass through TPS / MIS / DSS / ESS and the collaboration tools.'; }
+    else { rt='Keep studying'; ds='Step back through the deck \u2014 the live tools are a great way to build intuition.'; }
+    $('q-rating').textContent=rt; $('q-desc').textContent=ds;
+    $('q-fill').style.width='100%';
+  }
+  $('q-next').addEventListener('click', function(){
+    if(!answered) return;
+    if(idx===Q.length-1){ finish(); } else { idx++; render(); }
+  });
+  $('q-restart').addEventListener('click', function(){ idx=0; score=0; render(); });
+  render();
+}
+
+/* ============================================================
+   INITIALISE EVERYTHING (run once, cold-load safe)
+   ============================================================ */
+var __booted = false;
+function bootAll(){
+  if(__booted) return; __booted = true;
+  var setups = [deckInit, setupOFP, setupPayroll, setupMIS, setupVoyage, setupDashboard, setupPyramid, setupEnterprise, setupROI, setupMatrix, setupQuiz];
+  setups.forEach(function(fn){ try { fn(); } catch(err){ if(window.console) console.error(fn.name+' failed:', err); } });
+}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded', bootAll);
+} else { bootAll(); }
+window.addEventListener('load', bootAll);
+</script>
+</body>
+</html>
